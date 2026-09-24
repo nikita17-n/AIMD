@@ -8,5 +8,5 @@ urlpatterns = [
     path('dashboard/',dashboard,name='dashboard'),
     path('login/',login,name='login'),
     path('logout/',logout,name='logout'),
-    path('scan/',scan,name='scan')
+    path('scan/',scans,name='scan')
 ]
