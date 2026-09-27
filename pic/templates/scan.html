@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan - AIMD</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'home' %}" class="navbar-brand">AIM<span>D</span></a>
+            <ul class="navbar-nav">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'scan' %}" class="active">Scan</a></li>
+                <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'login' %}" class="btn-nav btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Image Scanner</h1>
+                <p>Upload your image to scan and analyze it with AIMD.</p>
+            </div>
+
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="card mb-3">
+                    <div class="card-header">Upload Image</div>
+                    <div class="card-body">
+                        <form method="POST" action="#" enctype="multipart/form-data" data-validate>
+                            {% csrf_token %}
+                            <div class="upload-zone" id="upload-zone">
+                                <div class="upload-icon">📤</div>
+                                <h3>Drag & drop your image here</h3>
+                                <p>or click to browse files</p>
+                                <p style="font-size: 0.85rem; color: var(--gray-400);">Supports: PNG, JPG, TIFF, BMP — Max 10MB</p>
+                                <input type="file" name="scan-image" accept="image/*" style="display: none;" required>
+                                <div class="upload-preview mt-2" style="font-size: 0.9rem; color: var(--primary);"></div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <label class="form-label">Scan Options</label>
+                                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--gray-700);">
+                                        <input type="checkbox" name="opt_detect" checked> Object Detection
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--gray-700);">
+                                        <input type="checkbox" name="opt_analyze" checked> Image Analysis
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--gray-700);">
+                                        <input type="checkbox" name="opt_report"> Generate Report
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg btn-block">Start Scan</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="scan-results" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">Scan Results</div>
+                        <div class="card-body" id="results-content">
+                            <div style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">⏳</div>
+                                <p>Scanning in progress... This will take a few seconds.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">Recent Scans</div>
+                    <div class="card-body">
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem; color: var(--gray-600);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: var(--gray-50); border-radius: var(--radius);">
+                                <span>sample_01.png</span>
+                                <span class="badge badge-success">Complete</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: var(--gray-50); border-radius: var(--radius);">
+                                <span>sample_02.jpg</span>
+                                <span class="badge badge-success">Complete</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: var(--gray-50); border-radius: var(--radius);">
+                                <span>scan_03.tiff</span>
+                                <span class="badge badge-warning">Processing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <span>&copy; 2026 AIMD. All rights reserved.</span>
+            <ul class="footer-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/style.js' %}"></script>
+</body>
+</html>

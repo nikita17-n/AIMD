@@ -3,12 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home - AIMD</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <p>This is my first page</p>
-    <a href="/about/"></i>About</a>
-    <a href="/contact/"></i>Contact</a>
-    
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'home' %}" class="navbar-brand">AIM<span>D</span></a>
+            <ul class="navbar-nav">
+                <li><a href="{% url 'home' %}" class="active">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'scan' %}">Scan</a></li>
+                <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'login' %}" class="btn-nav btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to AIMD</h1>
+            <p>Advanced Image Management & Detection — Streamline your image scanning workflow with our powerful platform.</p>
+            <a href="{% url 'scan' %}" class="btn btn-lg" style="background: var(--white); color: var(--primary);">Start Scanning</a>
+            <a href="{% url 'about' %}" class="btn btn-outline btn-lg" style="border-color: var(--white); color: var(--white);">Learn More</a>
+        </div>
+    </section>
+
+    <section class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Features</h1>
+                <p>Everything you need to manage and analyze your images efficiently.</p>
+            </div>
+            <div class="grid grid-3">
+                <div class="card feature-card">
+                    <div class="icon">📷</div>
+                    <h3>Image Scanning</h3>
+                    <p>Upload and scan images with advanced detection algorithms for fast, accurate results.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Dashboard Analytics</h3>
+                    <p>Track your scans, view trends, and monitor activity from a centralized dashboard.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your images are processed securely. We prioritize your privacy and data protection.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Optimized processing pipeline delivers results in seconds, not minutes.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="icon">📁</div>
+                    <h3>Easy Organization</h3>
+                    <p>Keep all your scanned images organized and searchable in one place.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="icon">🌐</div>
+                    <h3>Access Anywhere</h3>
+                    <p>Web-based platform — access your scans from any device, anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 2rem 0;">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-value">10K+</div>
+                    <div class="stat-label">Scans Processed</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">99.9%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">500+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">&lt;2s</div>
+                    <div class="stat-label">Avg Scan Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 3rem 0; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2rem; font-weight: 700; color: var(--gray-900);">Ready to get started?</h2>
+            <p style="color: var(--gray-500); margin: 0.5rem 0 1.5rem;">Join hundreds of users already using AIMD for image management.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <span>&copy; 2026 AIMD. All rights reserved.</span>
+            <ul class="footer-links">
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/style.js' %}"></script>
 </body>
 </html>

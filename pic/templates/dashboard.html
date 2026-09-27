@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AIMD</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'home' %}" class="navbar-brand">AIM<span>D</span></a>
+            <ul class="navbar-nav">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'scan' %}">Scan</a></li>
+                <li><a href="{% url 'dashboard' %}" class="active">Dashboard</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'logout' %}" class="btn-nav btn-outline">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Overview of your scans and activity.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-value">128</div>
+                    <div class="stat-label">Total Scans</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Images Processed</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">96%</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value">1.2s</div>
+                    <div class="stat-label">Avg Scan Time</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid mt-3">
+                <aside class="sidebar">
+                    <ul class="sidebar-nav">
+                        <li><a href="{% url 'dashboard' %}" class="active">📊 Overview</a></li>
+                        <li><a href="{% url 'scan' %}">📷 New Scan</a></li>
+                        <li><a href="#">📁 My Images</a></li>
+                        <li><a href="#">📈 Analytics</a></li>
+                        <li><a href="#">⚙️ Settings</a></li>
+                        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+                    </ul>
+                </aside>
+
+                <div>
+                    <div class="card mb-3">
+                        <div class="card-header">Recent Scans</div>
+                        <div class="table-wrapper" style="border: none; box-shadow: none;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>sample_01.png</td>
+                                        <td>2026-09-25</td>
+                                        <td><span class="badge badge-success">Complete</span></td>
+                                        <td>Normal</td>
+                                    </tr>
+                                    <tr>
+                                        <td>sample_02.jpg</td>
+                                        <td>2026-09-24</td>
+                                        <td><span class="badge badge-success">Complete</span></td>
+                                        <td>Flagged</td>
+                                    </tr>
+                                    <tr>
+                                        <td>sample_03.png</td>
+                                        <td>2026-09-23</td>
+                                        <td><span class="badge badge-warning">Processing</span></td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>photo_batch.zip</td>
+                                        <td>2026-09-22</td>
+                                        <td><span class="badge badge-success">Complete</span></td>
+                                        <td>Normal</td>
+                                    </tr>
+                                    <tr>
+                                        <td>scan_04.tiff</td>
+                                        <td>2026-09-21</td>
+                                        <td><span class="badge badge-danger">Failed</span></td>
+                                        <td>Error</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Quick Actions</div>
+                        <div class="card-body" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="{% url 'scan' %}" class="btn btn-primary">📷 New Scan</a>
+                            <a href="#" class="btn btn-outline">📁 Browse Images</a>
+                            <a href="#" class="btn btn-outline">📊 View Reports</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <span>&copy; 2026 AIMD. All rights reserved.</span>
+            <ul class="footer-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/style.js' %}"></script>
+</body>
+</html>
