@@ -1,59 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - AIMD</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <nav class="navbar">
-        <div class="container">
-            <a href="{% url 'home' %}" class="navbar-brand">AIM<span>D</span></a>
-            <ul class="navbar-nav">
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'about' %}">About</a></li>
-                <li><a href="{% url 'scan' %}">Scan</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-            </ul>
+{% extends 'base.html' %}
+
+{% block title %}Login — AIMD{% endblock %}
+{% block meta_desc %}Sign in to your AIMD account.{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon">🔐</div>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to your AIMD account</p>
+      </div>
+
+      <div class="alert alert-info" style="display:none;" id="login-message"></div>
+
+      <form method="POST" action="#" data-validate id="loginForm">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" name="email" class="form-input" placeholder="you@example.com" required>
         </div>
-    </nav>
-
-    <div class="auth-wrapper">
-        <div class="card auth-card">
-            <div class="auth-header">
-                <h1>Welcome Back</h1>
-                <p>Sign in to your AIMD account</p>
-            </div>
-
-            <div class="alert alert-info" style="display: none;" id="login-message"></div>
-
-            <form method="POST" action="#" data-validate>
-                {% csrf_token %}
-                <div class="form-group">
-                    <label class="form-label" for="login-email">Email Address</label>
-                    <input type="email" id="login-email" name="email" class="form-input" placeholder="you@example.com" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="login-password">Password</label>
-                    <input type="password" id="login-password" name="password" class="form-input" placeholder="Enter your password" required>
-                </div>
-                <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
-                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--gray-600);">
-                        <input type="checkbox" name="remember" id="remember-me"> Remember me
-                    </label>
-                    <a href="#" style="font-size: 0.9rem;">Forgot password?</a>
-                </div>
-                <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
-            </form>
-
-            <div class="auth-footer">
-                Don't have an account? <a href="#">Sign up</a>
-            </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" class="form-input" placeholder="••••••••" required>
         </div>
+        <div class="form-group" style="display:flex; justify-content:space-between; align-items:center;">
+          <label class="checkbox-wrapper" style="margin:0;">
+            <input type="checkbox" name="remember" id="remember-me"> Remember me
+          </label>
+          <a href="#" style="font-size:0.85rem; color:var(--accent-secondary);">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="#">Sign up</a>
+      </div>
     </div>
+  </div>
+</div>
+{% endblock %}
 
-    <script src="{% static 'js/style.js' %}"></script>
-</body>
-</html>
+{% block extra_js %}
+<script>
+  (function(){
+    const loginForm = document.getElementById('loginForm');
+    if (!loginForm) return;
+    loginForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = document.getElementById('loginEmail');
+      const password = document.getElementById('loginPassword');
+      let isValid = true;
+      loginForm.querySelectorAll('.form-group').forEach(function(group){ group.classList.remove('error'); });
+      if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
+        email.closest('.form-group').classList.add('error'); isValid = false;
+      }
+      if (!password.value || password.value.length < 6){
+        password.closest('.form-group').classList.add('error'); isValid = false;
+      }
+      if (!isValid) return;
+      const submitBtn = loginForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in...';
+      setTimeout(function(){
+        showNotification('Login successful! Redirecting to dashboard...', 'success');
+        setTimeout(function(){ window.location.href = '{% url "dashboard" %}'; }, 1200);
+      }, 1500);
+    });
+  })();
+</script>
+{% endblock %}

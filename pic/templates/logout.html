@@ -1,37 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logout - AIMD</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <nav class="navbar">
-        <div class="container">
-            <a href="{% url 'home' %}" class="navbar-brand">AIM<span>D</span></a>
-            <ul class="navbar-nav">
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'about' %}">About</a></li>
-                <li><a href="{% url 'scan' %}">Scan</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+{% extends 'base.html' %}
 
-    <div class="auth-wrapper">
-        <div class="card auth-card" style="text-align: center;">
-            <div style="font-size: 4rem; margin-bottom: 1rem;">👋</div>
-            <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.5rem;">You've Been Logged Out</h1>
-            <p style="color: var(--gray-500); margin-bottom: 1.5rem;">Thank you for using AIMD. We hope to see you again soon!</p>
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Sign In Again</a>
-                <a href="{% url 'home' %}" class="btn btn-outline btn-lg">Back to Home</a>
-            </div>
-        </div>
+{% block title %}Logged Out — AIMD{% endblock %}
+{% block meta_desc %}You have been logged out of your AIMD account.{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<div class="logout-container">
+  <div class="logout-box">
+    <div class="logout-icon">👋</div>
+    <h1 class="logout-title">You've Been Logged Out</h1>
+    <p class="logout-text">Thank you for using AIMD. We hope to see you again soon!</p>
+    <div class="logout-actions">
+      <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Sign In Again</a>
+      <a href="{% url 'home' %}" class="btn btn-outline btn-lg">Back to Home</a>
     </div>
-
-    <script src="{% static 'js/style.js' %}"></script>
-</body>
-</html>
+  </div>
+</div>
+{% endblock %}

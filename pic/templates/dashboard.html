@@ -1,138 +1,144 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - AIMD</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <nav class="navbar">
-        <div class="container">
-            <a href="{% url 'home' %}" class="navbar-brand">AIM<span>D</span></a>
-            <ul class="navbar-nav">
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'about' %}">About</a></li>
-                <li><a href="{% url 'scan' %}">Scan</a></li>
-                <li><a href="{% url 'dashboard' %}" class="active">Dashboard</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-                <li><a href="{% url 'logout' %}" class="btn-nav btn-outline">Logout</a></li>
-            </ul>
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — AIMD{% endblock %}
+{% block meta_desc %}Overview of your scans and activity on AIMD.{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block nav_cta %}
+<li><a href="{% url 'logout' %}" class="nav-link btn btn-outline btn-sm">Logout</a></li>
+{% endblock %}
+
+{% block content %}
+<section class="dashboard-header">
+  <div class="container">
+    <div class="dashboard-title">Dashboard</div>
+    <div class="dashboard-subtitle">Overview of your scans and activity.</div>
+  </div>
+</section>
+
+<section class="section--compact">
+  <div class="container">
+    <div class="dashboard-grid">
+      <div class="dash-stat-card animate-on-scroll">
+        <div class="dash-stat-icon">📊</div>
+        <div class="dash-stat-value" data-target="128">0</div>
+        <div class="dash-stat-label">total scans</div>
+      </div>
+      <div class="dash-stat-card animate-on-scroll delay-1">
+        <div class="dash-stat-icon">🖼️</div>
+        <div class="dash-stat-value" data-target="42">0</div>
+        <div class="dash-stat-label">images processed</div>
+      </div>
+      <div class="dash-stat-card animate-on-scroll delay-2">
+        <div class="dash-stat-icon">✅</div>
+        <div class="dash-stat-value">96%</div>
+        <div class="dash-stat-label">accuracy rate</div>
+      </div>
+      <div class="dash-stat-card animate-on-scroll delay-3">
+        <div class="dash-stat-icon">⚡</div>
+        <div class="dash-stat-value">1.2s</div>
+        <div class="dash-stat-label">avg scan time</div>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <div class="dash-section-header">
+        <div>
+          <h3 class="dash-section-title">Recent Scans</h3>
         </div>
-    </nav>
-
-    <section class="main-content">
-        <div class="container">
-            <div class="page-header">
-                <h1>Dashboard</h1>
-                <p>Overview of your scans and activity.</p>
-            </div>
-
-            <div class="stats-grid">
-                <div class="card stat-card">
-                    <div class="stat-value">128</div>
-                    <div class="stat-label">Total Scans</div>
-                </div>
-                <div class="card stat-card">
-                    <div class="stat-value">42</div>
-                    <div class="stat-label">Images Processed</div>
-                </div>
-                <div class="card stat-card">
-                    <div class="stat-value">96%</div>
-                    <div class="stat-label">Accuracy Rate</div>
-                </div>
-                <div class="card stat-card">
-                    <div class="stat-value">1.2s</div>
-                    <div class="stat-label">Avg Scan Time</div>
-                </div>
-            </div>
-
-            <div class="dashboard-grid mt-3">
-                <aside class="sidebar">
-                    <ul class="sidebar-nav">
-                        <li><a href="{% url 'dashboard' %}" class="active">📊 Overview</a></li>
-                        <li><a href="{% url 'scan' %}">📷 New Scan</a></li>
-                        <li><a href="#">📁 My Images</a></li>
-                        <li><a href="#">📈 Analytics</a></li>
-                        <li><a href="#">⚙️ Settings</a></li>
-                        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
-                    </ul>
-                </aside>
-
-                <div>
-                    <div class="card mb-3">
-                        <div class="card-header">Recent Scans</div>
-                        <div class="table-wrapper" style="border: none; box-shadow: none;">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Image</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                        <th>Result</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>sample_01.png</td>
-                                        <td>2026-09-25</td>
-                                        <td><span class="badge badge-success">Complete</span></td>
-                                        <td>Normal</td>
-                                    </tr>
-                                    <tr>
-                                        <td>sample_02.jpg</td>
-                                        <td>2026-09-24</td>
-                                        <td><span class="badge badge-success">Complete</span></td>
-                                        <td>Flagged</td>
-                                    </tr>
-                                    <tr>
-                                        <td>sample_03.png</td>
-                                        <td>2026-09-23</td>
-                                        <td><span class="badge badge-warning">Processing</span></td>
-                                        <td>—</td>
-                                    </tr>
-                                    <tr>
-                                        <td>photo_batch.zip</td>
-                                        <td>2026-09-22</td>
-                                        <td><span class="badge badge-success">Complete</span></td>
-                                        <td>Normal</td>
-                                    </tr>
-                                    <tr>
-                                        <td>scan_04.tiff</td>
-                                        <td>2026-09-21</td>
-                                        <td><span class="badge badge-danger">Failed</span></td>
-                                        <td>Error</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-header">Quick Actions</div>
-                        <div class="card-body" style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <a href="{% url 'scan' %}" class="btn btn-primary">📷 New Scan</a>
-                            <a href="#" class="btn btn-outline">📁 Browse Images</a>
-                            <a href="#" class="btn btn-outline">📊 View Reports</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="dash-section-actions">
+          <a href="{% url 'scan' %}" class="btn btn-primary btn-sm">New Scan</a>
         </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <span>&copy; 2026 AIMD. All rights reserved.</span>
-            <ul class="footer-links">
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'about' %}">About</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-            </ul>
+      </div>
+      <div class="card">
+        <div class="card__body" style="padding:0;">
+          <div class="table-wrapper" style="border:none; box-shadow:none; overflow:auto;">
+            <table class="table" style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr>
+                  <th style="text-align:left; padding:16px 24px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-family:var(--font-mono); border-bottom:1px solid var(--border-soft);">Image</th>
+                  <th style="text-align:left; padding:16px 24px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-family:var(--font-mono); border-bottom:1px solid var(--border-soft);">Date</th>
+                  <th style="text-align:left; padding:16px 24px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-family:var(--font-mono); border-bottom:1px solid var(--border-soft);">Status</th>
+                  <th style="text-align:left; padding:16px 24px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-family:var(--font-mono); border-bottom:1px solid var(--border-soft);">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--border-soft);">
+                  <td style="padding:16px 24px; color:var(--text-secondary); font-size:0.9rem;">sample_01.png</td>
+                  <td style="padding:16px 24px; color:var(--text-muted); font-size:0.85rem; font-family:var(--font-mono);">2026-09-25</td>
+                  <td style="padding:16px 24px;"><span class="badge" style="background:rgba(52,211,153,0.12); color:var(--success); border:1px solid rgba(52,211,153,0.25); padding:4px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Complete</span></td>
+                  <td style="padding:16px 24px; color:var(--text-primary); font-size:0.9rem;">Normal</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border-soft);">
+                  <td style="padding:16px 24px; color:var(--text-secondary); font-size:0.9rem;">sample_02.jpg</td>
+                  <td style="padding:16px 24px; color:var(--text-muted); font-size:0.85rem; font-family:var(--font-mono);">2026-09-24</td>
+                  <td style="padding:16px 24px;"><span class="badge" style="background:rgba(52,211,153,0.12); color:var(--success); border:1px solid rgba(52,211,153,0.25); padding:4px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Complete</span></td>
+                  <td style="padding:16px 24px; color:var(--text-primary); font-size:0.9rem;">Flagged</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border-soft);">
+                  <td style="padding:16px 24px; color:var(--text-secondary); font-size:0.9rem;">sample_03.png</td>
+                  <td style="padding:16px 24px; color:var(--text-muted); font-size:0.85rem; font-family:var(--font-mono);">2026-09-23</td>
+                  <td style="padding:16px 24px;"><span class="badge" style="background:rgba(251,191,36,0.12); color:var(--warning); border:1px solid rgba(251,191,36,0.25); padding:4px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Processing</span></td>
+                  <td style="padding:16px 24px; color:var(--text-muted); font-size:0.9rem;">—</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border-soft);">
+                  <td style="padding:16px 24px; color:var(--text-secondary); font-size:0.9rem;">photo_batch.zip</td>
+                  <td style="padding:16px 24px; color:var(--text-muted); font-size:0.85rem; font-family:var(--font-mono);">2026-09-22</td>
+                  <td style="padding:16px 24px;"><span class="badge" style="background:rgba(52,211,153,0.12); color:var(--success); border:1px solid rgba(52,211,153,0.25); padding:4px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Complete</span></td>
+                  <td style="padding:16px 24px; color:var(--text-primary); font-size:0.9rem;">Normal</td>
+                </tr>
+                <tr>
+                  <td style="padding:16px 24px; color:var(--text-secondary); font-size:0.9rem;">scan_04.tiff</td>
+                  <td style="padding:16px 24px; color:var(--text-muted); font-size:0.85rem; font-family:var(--font-mono);">2026-09-21</td>
+                  <td style="padding:16px 24px;"><span class="badge" style="background:rgba(248,113,113,0.12); color:var(--danger); border:1px solid rgba(248,113,113,0.25); padding:4px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Failed</span></td>
+                  <td style="padding:16px 24px; color:var(--text-primary); font-size:0.9rem;">Error</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
 
-    <script src="{% static 'js/style.js' %}"></script>
-</body>
-</html>
+    <div class="dash-section">
+      <div class="dash-section-header">
+        <div>
+          <h3 class="dash-section-title">Quick Actions</h3>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body" style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="{% url 'scan' %}" class="btn btn-primary">📷 New Scan</a>
+          <a href="#" class="btn btn-outline">📁 Browse Images</a>
+          <a href="#" class="btn btn-outline">📊 View Reports</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function(){
+    const statValues = document.querySelectorAll('.dash-stat-value[data-target]');
+    function animateValue(el, start, end, duration){
+      const range = end - start;
+      const startTime = performance.now();
+      function update(currentTime){
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(start + range * easeOut);
+        el.textContent = current.toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+    statValues.forEach(function(el){
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      animateValue(el, 0, target, 1200);
+    });
+  })();
+</script>
+{% endblock %}
