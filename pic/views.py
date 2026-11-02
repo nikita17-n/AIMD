@@ -19,5 +19,5 @@ def login(request):
 def logout(request):
     return render(request,'logout.html')
 
-def scan(request):
+def scans(request):
     return render(request,'scan.html')
