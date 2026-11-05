@@ -33,6 +33,12 @@
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #7B2CFF 0%, #5630C9 45%, #D7A8FF 100%);
+
+  /* Mouse-following glow colours (electric blue, cyan, purple, soft violet) */
+  --glow-blue: #22d3ee;
+  --glow-cyan: #06b6d4;
+  --glow-purple: #7B2CFF;
+  --glow-violet: #c084fc;
   --gradient-secondary: linear-gradient(135deg, #A855F7 0%, #7B2CFF 100%);
   --gradient-radial: radial-gradient(circle at center, rgba(123, 44, 255, 0.16) 0%, transparent 72%);
   --gradient-text: linear-gradient(135deg, #D7A8FF 0%, #A855F7 50%, #7B2CFF 100%);
@@ -99,7 +105,10 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: var(--gradient-radial);
+  background:
+    radial-gradient(circle at 25% 30%, rgba(34, 211, 238, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 75% 75%, rgba(123, 44, 255, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 45% 85%, rgba(168, 85, 247, 0.05) 0%, transparent 48%);
   pointer-events: none;
   z-index: 0;
   transform: scale(1.4);
@@ -265,6 +274,61 @@ input, textarea, select {
 @keyframes orb-drift {
   0% { transform: translate(0, 0) scale(1); }
   100% { transform: translate(30px, -40px) scale(1.1); }
+}
+
+/* ---------- 4b. Mouse-following gradient glow ---------- */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.glow-layer {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.glow-layer--1 {
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.45) 0%, rgba(6, 182, 212, 0.18) 35%, transparent 68%);
+}
+.glow-layer--2 {
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(123, 44, 255, 0.4) 0%, rgba(168, 85, 247, 0.14) 35%, transparent 65%);
+}
+.glow-layer--3 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.35) 0%, rgba(123, 44, 255, 0.1) 35%, transparent 60%);
+}
+.glow-layer--4 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(34, 211, 238, 0.14) 35%, transparent 62%);
+}
+
+/* Disable the interactive glow on touch devices, mobile screens and reduced motion;
+   the subtle ambient gradient (body::before) remains so pages never look flat. */
+@media (pointer: coarse), (max-width: 768px) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
 }
 
 /* ---------- 5. Typography ---------- */

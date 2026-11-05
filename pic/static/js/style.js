@@ -142,4 +142,63 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
+  /* ---------- Mouse-following gradient glow (desktop, non-touch only) ---------- */
+  (function () {
+    'use strict';
+
+    var glow = document.getElementById('cursor-glow');
+    var isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    var isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    if (!glow || isTouch || isMobile) {
+      return;
+    }
+
+    var layers = glow.querySelectorAll('.glow-layer');
+    if (!layers.length) {
+      return;
+    }
+
+    var targetX = window.innerWidth / 2;
+    var targetY = window.innerHeight / 2;
+
+    var positions = Array.from(layers, function () {
+      return { x: targetX, y: targetY };
+    });
+
+    // Per-layer offsets so the blobs bloom around the cursor rather than stacking perfectly
+    var offsets = [
+      { dx: 0, dy: 0, scale: 1.0 },
+      { dx: 55, dy: -45, scale: 0.85 },
+      { dx: -85, dy: 65, scale: 0.75 },
+      { dx: 40, dy: 100, scale: 0.9 }
+    ];
+
+    window.addEventListener('mousemove', function (e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    }, { passive: true });
+
+    function render() {
+      var lerp = 0.10; // lower = smoother, more delayed follow
+
+      positions.forEach(function (pos, i) {
+        var opt = offsets[i] || offsets[0];
+        var tx = targetX + opt.dx;
+        var ty = targetY + opt.dy;
+
+        pos.x += (tx - pos.x) * lerp;
+        pos.y += (ty - pos.y) * lerp;
+
+        layers[i].style.transform =
+          'translate3d(' + pos.x + 'px, ' + pos.y + 'px, 0) ' +
+          'translate(-50%, -50%) scale(' + opt.scale + ')';
+      });
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  })();
+
 })();
