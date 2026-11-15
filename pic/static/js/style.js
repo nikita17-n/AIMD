@@ -1,206 +1,204 @@
-/**
- * AIMD - Main JavaScript
- */
+/* ============================================================
+   AIMD — Shared JavaScript (vanilla, no frameworks)
+   Navbar, scroll animations, notifications, smooth scroll, year
+   ============================================================ */
 
-document.addEventListener('DOMContentLoaded', function () {
-    // ---- Mobile Nav Toggle ----
-    const navToggle = document.querySelector('.nav-toggle');
-    const navbarNav = document.querySelector('.navbar-nav');
+(function () {
+  'use strict';
 
-    if (navToggle && navbarNav) {
-        navToggle.addEventListener('click', function () {
-            navbarNav.classList.toggle('active');
-        });
+  /* ---------- Notification system (global) ---------- */
+  window.showNotification = function (message, type) {
+    const existing = document.querySelector('.notification');
+    if (existing) existing.remove();
+
+    const notification = document.createElement('div');
+    notification.className = 'notification notification--' + (type || 'info');
+    notification.innerHTML = '<span>' + message + '</span>';
+
+    const styles = {
+      position: 'fixed',
+      top: '90px',
+      right: '24px',
+      padding: '14px 24px',
+      borderRadius: '12px',
+      fontSize: '0.9rem',
+      fontWeight: '500',
+      zIndex: '9999',
+      maxWidth: '380px',
+      lineHeight: '1.5',
+      animation: 'fadeIn 0.3s ease',
+      border: '1px solid'
+    };
+    Object.assign(notification.style, styles);
+
+    if (type === 'error') {
+      notification.style.background = 'rgba(248, 113, 113, 0.12)';
+      notification.style.borderColor = 'rgba(248, 113, 113, 0.3)';
+      notification.style.color = '#f87171';
+    } else if (type === 'success') {
+      notification.style.background = 'rgba(52, 211, 153, 0.12)';
+      notification.style.borderColor = 'rgba(52, 211, 153, 0.3)';
+      notification.style.color = '#34d399';
+    } else {
+      notification.style.background = 'rgba(96, 165, 250, 0.15)';
+      notification.style.borderColor = 'rgba(96, 165, 250, 0.3)';
+      notification.style.color = '#60a5fa';
     }
 
-    // ---- Auto-dismiss Alerts ----
-    const alerts = document.querySelectorAll('.alert-dismissible');
-    alerts.forEach(function (alert) {
-        const closeBtn = alert.querySelector('.alert-close');
-        if (closeBtn) {
-            closeBtn.addEventListener('click', function () {
-                alert.style.opacity = '0';
-                alert.style.transition = 'opacity 0.3s ease';
-                setTimeout(function () {
-                    alert.remove();
-                }, 300);
-            });
-        }
+    document.body.appendChild(notification);
 
-        // Auto-dismiss after 5 seconds
-        setTimeout(function () {
-            if (alert.parentNode) {
-                alert.style.opacity = '0';
-                alert.style.transition = 'opacity 0.3s ease';
-                setTimeout(function () {
-                    alert.remove();
-                }, 300);
-            }
-        }, 5000);
+    setTimeout(function () {
+      notification.style.opacity = '0';
+      notification.style.transition = 'opacity 0.3s ease';
+      setTimeout(function () { notification.remove(); }, 300);
+    }, 4000);
+  };
+
+  /* ---------- Navbar: scroll effect & mobile toggle ---------- */
+  const navbar = document.querySelector('.navbar');
+  const navToggle = document.querySelector('.nav-toggle');
+  const navbarNav = document.querySelector('.navbar-nav');
+
+  function handleScroll() {
+    if (window.scrollY > 20) {
+      if (navbar) navbar.classList.add('scrolled');
+    } else {
+      if (navbar) navbar.classList.remove('scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  if (navToggle && navbarNav) {
+    navToggle.addEventListener('click', function () {
+      navToggle.classList.toggle('open');
+      navbarNav.classList.toggle('open');
+      const expanded = navToggle.classList.contains('open');
+      navToggle.setAttribute('aria-expanded', expanded);
     });
 
-    // ---- Smooth Scroll ----
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            const target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+    navbarNav.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navToggle.classList.remove('open');
+        navbarNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ---------- Active nav link highlighting ---------- */
+  const currentPath = window.location.pathname;
+  document.querySelectorAll('.nav-link').forEach(function (link) {
+    const href = link.getAttribute('href');
+    if (href && currentPath.endsWith(href) && href !== '/') {
+      link.classList.add('active');
+    } else if (href === '/' && currentPath === '/') {
+      link.classList.add('active');
+    }
+  });
+
+  /* ---------- Scroll animations (Intersection Observer) ---------- */
+  const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+  if ('IntersectionObserver' in window && animatedElements.length > 0) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
         });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    animatedElements.forEach(function (el) {
+      observer.observe(el);
     });
-
-    // ---- Form Validation ----
-    const forms = document.querySelectorAll('form[data-validate]');
-    forms.forEach(function (form) {
-        form.addEventListener('submit', function (e) {
-            let valid = true;
-            const requiredFields = form.querySelectorAll('[required]');
-
-            requiredFields.forEach(function (field) {
-                const errorEl = field.parentElement.querySelector('.form-error');
-                if (errorEl) errorEl.remove();
-
-                if (!field.value.trim()) {
-                    valid = false;
-                    field.style.borderColor = 'var(--danger)';
-                    const error = document.createElement('span');
-                    error.className = 'form-error';
-                    error.textContent = 'This field is required.';
-                    field.parentElement.appendChild(error);
-                } else {
-                    field.style.borderColor = '';
-                }
-
-                // Email validation
-                if (field.type === 'email' && field.value.trim()) {
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(field.value.trim())) {
-                        valid = false;
-                        field.style.borderColor = 'var(--danger)';
-                        const error = document.createElement('span');
-                        error.className = 'form-error';
-                        error.textContent = 'Please enter a valid email address.';
-                        field.parentElement.appendChild(error);
-                    }
-                }
-            });
-
-            if (!valid) {
-                e.preventDefault();
-            }
-        });
+  } else {
+    animatedElements.forEach(function (el) {
+      el.classList.add('visible');
     });
+  }
 
-    // ---- File Upload Zone ----
-    const uploadZones = document.querySelectorAll('.upload-zone');
-    uploadZones.forEach(function (zone) {
-        const fileInput = zone.querySelector('input[type="file"]');
-
-        if (fileInput) {
-            zone.addEventListener('click', function () {
-                fileInput.click();
-            });
-
-            zone.addEventListener('dragover', function (e) {
-                e.preventDefault();
-                zone.style.borderColor = 'var(--primary)';
-                zone.style.background = 'var(--primary-light)';
-            });
-
-            zone.addEventListener('dragleave', function (e) {
-                e.preventDefault();
-                zone.style.borderColor = '';
-                zone.style.background = '';
-            });
-
-            zone.addEventListener('drop', function (e) {
-                e.preventDefault();
-                zone.style.borderColor = '';
-                zone.style.background = '';
-                if (e.dataTransfer.files.length) {
-                    fileInput.files = e.dataTransfer.files;
-                    updateUploadPreview(zone, e.dataTransfer.files[0]);
-                }
-            });
-
-            fileInput.addEventListener('change', function () {
-                if (this.files.length) {
-                    updateUploadPreview(zone, this.files[0]);
-                }
-            });
-        }
+  /* ---------- Smooth scroll for anchor links ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
+  });
 
-    function updateUploadPreview(zone, file) {
-        const preview = zone.querySelector('.upload-preview');
-        if (preview) {
-            preview.innerHTML = '<strong>Selected:</strong> ' + file.name +
-                ' (' + formatFileSize(file.size) + ')';
-        }
+  /* ---------- Current year in footer ---------- */
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  /* ---------- Mouse-following gradient glow (desktop, non-touch only) ---------- */
+  (function () {
+    'use strict';
+
+    var glow = document.getElementById('cursor-glow');
+    var isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    var isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    if (!glow || isTouch || isMobile) {
+      return;
     }
 
-    function formatFileSize(bytes) {
-        if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
-        return (bytes / 1048576).toFixed(1) + ' MB';
+    var layers = glow.querySelectorAll('.glow-layer');
+    if (!layers.length) {
+      return;
     }
 
-    // ---- Animate on Scroll ----
-    const animatedElements = document.querySelectorAll('.animate-on-scroll');
-    if ('IntersectionObserver' in window && animatedElements.length) {
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animated');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
+    var targetX = window.innerWidth / 2;
+    var targetY = window.innerHeight / 2;
 
-        animatedElements.forEach(function (el) {
-            observer.observe(el);
-        });
+    var positions = Array.from(layers, function () {
+      return { x: targetX, y: targetY };
+    });
+
+    // Per-layer offsets so the blobs bloom around the cursor rather than stacking perfectly
+    var offsets = [
+      { dx: 0, dy: 0, scale: 1.0 },
+      { dx: 55, dy: -45, scale: 0.85 },
+      { dx: -85, dy: 65, scale: 0.75 },
+      { dx: 40, dy: 100, scale: 0.9 }
+    ];
+
+    window.addEventListener('mousemove', function (e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    }, { passive: true });
+
+    function render() {
+      var lerp = 0.10; // lower = smoother, more delayed follow
+
+      positions.forEach(function (pos, i) {
+        var opt = offsets[i] || offsets[0];
+        var tx = targetX + opt.dx;
+        var ty = targetY + opt.dy;
+
+        pos.x += (tx - pos.x) * lerp;
+        pos.y += (ty - pos.y) * lerp;
+
+        layers[i].style.transform =
+          'translate3d(' + pos.x + 'px, ' + pos.y + 'px, 0) ' +
+          'translate(-50%, -50%) scale(' + opt.scale + ')';
+      });
+
+      requestAnimationFrame(render);
     }
 
-    // ---- Dashboard Sidebar Active State ----
-    const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
-    const currentPath = window.location.pathname;
-    sidebarLinks.forEach(function (link) {
-        if (link.getAttribute('href') === currentPath) {
-            link.classList.add('active');
-        }
-    });
+    requestAnimationFrame(render);
+  })();
 
-    // ---- Confirm Dialog ----
-    const confirmElements = document.querySelectorAll('[data-confirm]');
-    confirmElements.forEach(function (el) {
-        el.addEventListener('click', function (e) {
-            const message = el.getAttribute('data-confirm') || 'Are you sure?';
-            if (!confirm(message)) {
-                e.preventDefault();
-            }
-        });
-    });
-
-    // ---- Character Counter ----
-    const textareas = document.querySelectorAll('textarea[data-max-length]');
-    textareas.forEach(function (textarea) {
-        const maxLength = parseInt(textarea.getAttribute('data-max-length'), 10);
-        const counter = textarea.parentElement.querySelector('.char-counter');
-
-        if (counter) {
-            textarea.addEventListener('input', function () {
-                const remaining = maxLength - this.value.length;
-                counter.textContent = this.value.length + ' / ' + maxLength + ' characters';
-                if (remaining < 0) {
-                    counter.style.color = 'var(--danger)';
-                } else {
-                    counter.style.color = '';
-                }
-            });
-        }
-    });
-});
+})();
