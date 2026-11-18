@@ -7,6 +7,10 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from django.contrib.auth.models import User
+from django.contrib import messages
+from django.shortcuts import render, redirect
 
 from .forms import ImageScanForm, ContactMessageForm
 from .models import ImageScan

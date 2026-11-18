@@ -503,3 +503,18 @@ main,
         animation: none !important;
     }
 }
+/* Pink neon core glow */
+.art-core {
+    box-shadow:
+        0 0 15px rgba(255, 105, 180, 0.20),
+        0 0 35px rgba(255, 20, 147, 0.18),
+        inset 0 0 25px rgba(255, 105, 180, 0.12);
+
+    border: 1px solid rgba(255, 150, 210, 0.45);
+}
+
+/* Pink accents on orbit rings */
+.art-orbit {
+    border-color: rgba(255, 130, 190, 0.35);
+    filter: drop-shadow(0 0 5px rgba(255, 20, 147, 0.35));
+}
