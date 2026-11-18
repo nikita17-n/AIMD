@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_desc %}AIMD — AI Media Detection for image authenticity analysis.{% endblock %}">
+  <title>{% block title %}AIMD — AI Media Detection{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <!-- AIMD Liquid Cursor -->
+<div id="liquid-cursor">
+    <div class="liquid-shell"></div>
+    <div class="liquid-core"></div>
+    
+</div>
+
+<div id="cursor-particles"></div>
+  <div class="cursor-glow" id="cursor-glow">
+    <span class="glow-layer glow-core"></span>
+    <span class="glow-layer glow-purple"></span>
+    <span class="glow-layer glow-blue"></span>
+    <span class="glow-layer glow-soft"></span>
+</div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-symbol">A</span><span>AIMD</span><small>AI MEDIA DETECTION</small></a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="{% url 'home' %}">Overview</a><a href="{% url 'about' %}">How it works</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'scan' %}">New scan</a><a href="{% url 'history' %}">History</a><a href="{% url 'dashboard' %}">Dashboard</a>
+        <form method="post" action="{% url 'logout' %}" class="nav-logout">{% csrf_token %}<button class="nav-login" type="submit">Sign out</button></form>
+      {% else %}
+        <a href="{% url 'contact' %}">Contact</a><a class="nav-login" href="{% url 'login' %}">Sign in</a><a class="nav-cta" href="{% url 'register' %}">Create account <span>↗</span></a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main>
+  {% if messages %}<div class="flash-wrap">{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-symbol">A</span><span>AIMD</span></a><p>Image authenticity analysis, with transparency about what the model can and cannot tell you.</p><span>© {% now "Y" %} AIMD</span></div></footer>
+<script src="{% static 'js/app.js' %}"></script>
+{% block extra_js %}{% endblock %}
+<script src="{% static 'js/hero-orb.js' %}" defer></script>
+<script src="{% static 'js/liquid-cursor.js' %}"></script>
+<script src="{% static 'js/cursor-glow.js' %}"></script>
+</body></html>

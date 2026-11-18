@@ -1,0 +1,5 @@
+{% extends "pic/base.html" %}
+{% block title %}Sign in — AIMD{% endblock %}
+{% block content %}
+<section class="auth-shell"><div class="auth-card"><div class="eyebrow">WELCOME BACK</div><h1>Sign in to <em>AIMD.</em></h1><p>Access your private image analysis workspace.</p>{% if error %}<div class="field-error">{{ error }}</div>{% endif %}<form method="post">{% csrf_token %}<label class="form-label">Email address<input class="form-input" type="email" name="email" required autocomplete="email"></label><label class="form-label">Password<input class="form-input" type="password" name="password" required autocomplete="current-password"></label><button class="btn btn-primary full-width" type="submit">Sign in ↗</button></form><p class="auth-switch">New to AIMD? <a href="{% url 'register' %}">Create an account</a></p></div></section>
+{% endblock %}

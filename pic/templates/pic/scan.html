@@ -1,0 +1,19 @@
+{% extends "pic/base.html" %}
+{% block title %}New image scan — AIMD{% endblock %}
+{% block content %}
+<section class="page-hero shell compact"><div class="eyebrow">NEW ANALYSIS</div><h1>Inspect an <em>image.</em></h1><p>Upload a JPG, PNG or WEBP image. Maximum file size: 10 MB.</p></section>
+<section class="shell scan-shell">
+  <form method="post" enctype="multipart/form-data" class="upload-card" id="scanForm">
+    {% csrf_token %}
+    <label class="dropzone" for="id_image" id="dropzone">
+      <span class="upload-symbol">↑</span><strong>Drop your image here</strong><span>or browse files from your device</span>
+      {{ form.image }}
+      <small id="fileName">JPG · PNG · WEBP / UP TO 10 MB</small>
+    </label>
+    {% if form.image.errors %}<div class="field-error">{{ form.image.errors }}</div>{% endif %}
+    <div class="scan-consent"><span>ⓘ</span><p>Your image is stored in your account's scan history. Do not upload sensitive images unless you have the right to do so.</p></div>
+    <button class="btn btn-primary full-width" type="submit" id="scanSubmit">Run image analysis <span>↗</span></button>
+  </form>
+  <aside class="scan-aside"><div class="eyebrow">WHAT YOU'LL GET</div><h3>A probability-led result.</h3><p>The model compares your image with the two categories it was trained on.</p><div class="mini-result"><div><span class="mini-dot purple"></span> AI-generated likelihood</div><div><span class="mini-dot mint"></span> Authentic likelihood</div></div><p class="aside-note">AI manipulation detection is not yet supported by this binary model.</p></aside>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "pic/base.html" %}
+{% block title %}Contact AIMD{% endblock %}
+{% block content %}
+<section class="page-hero shell compact"><div class="eyebrow">CONTACT</div><h1>Let's talk <em>images.</em></h1><p>Questions, feedback or ideas for improving AIMD? Send us a note.</p></section>
+<section class="shell contact-shell"><div class="contact-intro"><h2>We'd love to<br>hear from you.</h2><p>Your message is saved securely for the AIMD team to review.</p></div><form method="post" class="contact-form">{% csrf_token %}{% for field in form %}<label class="form-label">{{ field.label }}{{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}</label>{% endfor %}<button class="btn btn-primary" type="submit">Send message ↗</button></form></section>
+{% endblock %}

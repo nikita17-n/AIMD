@@ -1,0 +1,9 @@
+{% extends "pic/base.html" %}
+{% block title %}Scan history — AIMD{% endblock %}
+{% block content %}
+<section class="page-hero shell compact"><div class="eyebrow">YOUR ARCHIVE</div><h1>Scan <em>history.</em></h1><p>Every image you've analyzed from this account.</p></section>
+<section class="shell dashboard-shell"><div class="data-table-wrap"><table class="data-table"><thead><tr><th>IMAGE</th><th>DATE</th><th>STATUS</th><th>RESULT</th><th>CONFIDENCE</th><th></th></tr></thead><tbody>
+{% for item in scans %}<tr><td><div class="file-cell"><img src="{{ item.image.url }}" alt=""><span>{{ item.original_name|default:"Image upload" }}</span></div></td><td>{{ item.uploaded_at|date:"M j, Y · H:i" }}</td><td><span class="status-pill {{ item.status }}">{{ item.get_status_display }}</span></td><td>{{ item.get_result_display }}</td><td>{% if item.confidence != None %}{{ item.confidence|floatformat:1 }}%{% else %}—{% endif %}</td><td>{% if item.status == "completed" %}<a class="table-link" href="{% url 'scan_result' item.id %}">Open ↗</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6" class="empty-state">Your scan history is empty.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

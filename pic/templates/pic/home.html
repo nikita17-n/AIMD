@@ -1,0 +1,353 @@
+
+{% extends 'base.html' %}
+
+{% block title %}AIMD — See Beyond the Pixels{% endblock %}
+{% block meta_desc %}Explore AIMD, an AI-powered image classification platform that estimates whether images resemble AI-generated or authentic examples.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<section class="home-hero" id="hero">
+  <div class="home-hero__ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <div class="container home-hero__layout">
+    <div class="home-hero__copy">
+      <div class="hero-kicker motion-reveal">
+        <span class="hero-kicker__dot"></span>
+        <span>IMAGE AUTHENTICITY INTELLIGENCE</span>
+        <span class="hero-kicker__line"></span>
+      </div>
+
+      <h1 class="home-hero__title motion-reveal">
+        See beyond<br>
+        the <span class="hero-gradient">pixels.</span>
+      </h1>
+
+      <p class="home-hero__description motion-reveal">
+        In a world where real and synthetic imagery coexist,
+        get another perspective. Analyze images with AI-powered
+        classification and explore the signals behind each result.
+      </p>
+
+      <div class="home-hero__actions motion-reveal">
+        <a href="{% url 'scan' %}" class="home-btn home-btn--primary">
+          <span>Analyze an image</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="{% url 'about' %}" class="home-btn home-btn--secondary">
+          <i data-lucide="circle-play"></i>
+          <span>Explore AIMD</span>
+        </a>
+      </div>
+
+      <div class="hero-trust motion-reveal">
+        <span class="hero-trust__icon">
+          <i data-lucide="shield-check"></i>
+        </span>
+        <span>Probability-based image classification</span>
+        <span class="hero-trust__separator"></span>
+        <span>Transparent results</span>
+      </div>
+    </div>
+
+    <div class="hero-visual motion-reveal">
+      <div class="hero-visual__aura"></div>
+
+      <div class="orb-scene" id="orb-scene">
+        <div class="orb-scene__orbit orb-scene__orbit--outer">
+          <span class="orbit-point orbit-point--one"></span>
+          <span class="orbit-point orbit-point--two"></span>
+        </div>
+
+        <div class="orb-scene__orbit orb-scene__orbit--middle">
+          <span class="orbit-point orbit-point--three"></span>
+        </div>
+
+        <div class="orb-scene__orbit orb-scene__orbit--inner"></div>
+
+        <div class="orb-scene__core">
+          <div class="orb-core__shine"></div>
+          <div class="orb-core__mesh"></div>
+          <div class="orb-core__glow"></div>
+          <div class="orb-core__content">
+            <span class="orb-core__symbol">A</span>
+            <span class="orb-core__name">AIMD</span>
+            <span class="orb-core__caption">VISION SYSTEM</span>
+          </div>
+        </div>
+
+        <div class="orb-particle orb-particle--one"></div>
+        <div class="orb-particle orb-particle--two"></div>
+        <div class="orb-particle orb-particle--three"></div>
+        <div class="orb-particle orb-particle--four"></div>
+      </div>
+
+      <div class="floating-panel floating-panel--top">
+        <div class="floating-panel__icon">
+          <i data-lucide="scan-eye"></i>
+        </div>
+        <div>
+          <span class="floating-panel__label">IMAGE ANALYSIS</span>
+          <strong>Signal detected</strong>
+        </div>
+        <span class="panel-status-dot"></span>
+      </div>
+
+      <div class="floating-panel floating-panel--bottom">
+        <div class="floating-panel__topline">
+          <span>MODEL STATUS</span>
+          <span class="panel-live">READY</span>
+        </div>
+        <div class="panel-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="floating-panel__foot">AI IMAGE CLASSIFICATION</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero-scroll" href="#capabilities">
+    <span>SCROLL TO EXPLORE</span>
+    <i data-lucide="arrow-down"></i>
+  </a>
+</section>
+
+<section class="home-intro" id="capabilities">
+  <div class="container">
+    <div class="intro-heading motion-reveal">
+      <div>
+        <span class="section-eyebrow">01 — THE PLATFORM</span>
+        <h2>Clarity in a world<br>of <span class="hero-gradient">synthetic media.</span></h2>
+      </div>
+      <p>
+        AIMD uses a trained image classifier to estimate whether an
+        uploaded image resembles AI-generated or authentic examples.
+        Every result is a model prediction, not proof of an image's origin.
+      </p>
+    </div>
+
+    <div class="capability-grid">
+      <article class="capability-card motion-card">
+        <div class="capability-card__top">
+          <span class="capability-number">01 / ANALYZE</span>
+          <span class="capability-icon"><i data-lucide="scan-search"></i></span>
+        </div>
+        <h3>Image classification</h3>
+        <p>
+          Submit an image and let the trained model estimate which
+          class it most closely resembles.
+        </p>
+        <span class="capability-card__decoration">01</span>
+      </article>
+
+      <article class="capability-card motion-card">
+        <div class="capability-card__top">
+          <span class="capability-number">02 / UNDERSTAND</span>
+          <span class="capability-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+        </div>
+        <h3>Probability insights</h3>
+        <p>
+          Explore the model's class probabilities and understand
+          how strongly it favors each prediction.
+        </p>
+        <span class="capability-card__decoration">02</span>
+      </article>
+
+      <article class="capability-card motion-card">
+        <div class="capability-card__top">
+          <span class="capability-number">03 / ORGANIZE</span>
+          <span class="capability-icon"><i data-lucide="layers-3"></i></span>
+        </div>
+        <h3>Your scan workspace</h3>
+        <p>
+          Use your account's dashboard to revisit and organize
+          previous scans.
+        </p>
+        <span class="capability-card__decoration">03</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="home-process">
+  <div class="container">
+    <div class="process-heading motion-reveal">
+      <span class="section-eyebrow">02 — HOW IT WORKS</span>
+      <h2>Three steps.<br><span class="hero-gradient">One clearer picture.</span></h2>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step motion-reveal">
+        <span class="process-step__number">01</span>
+        <i data-lucide="image-plus"></i>
+        <h3>Upload</h3>
+        <p>Choose the image you want to analyze.</p>
+      </div>
+      <div class="process-step motion-reveal">
+        <span class="process-step__number">02</span>
+        <i data-lucide="brain-circuit"></i>
+        <h3>Analyze</h3>
+        <p>The trained classifier evaluates the image.</p>
+      </div>
+      <div class="process-step motion-reveal">
+        <span class="process-step__number">03</span>
+        <i data-lucide="chart-no-axes-column-increasing"></i>
+        <h3>Review</h3>
+        <p>Explore the predicted class and probabilities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-cta">
+  <div class="container">
+    <div class="cta-panel motion-reveal">
+      <div class="cta-panel__glow"></div>
+      <span class="section-eyebrow">03 — YOUR NEXT STEP</span>
+      <h2>Curious about an image?</h2>
+      <p>Bring it to AIMD and explore what the model sees.</p>
+      <a href="{% url 'scan' %}" class="home-btn home-btn--primary">
+        <span>Start analyzing</span>
+        <i data-lucide="arrow-up-right"></i>
+      </a>
+      <span class="cta-panel__note">Predictions are estimates, not definitive verification.</span>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+</script>
+
+<script type="module">
+  import { animate, inView, stagger } from
+    "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const revealItems = document.querySelectorAll(".motion-reveal");
+
+  if (!reduceMotion) {
+    revealItems.forEach((element, index) => {
+      element.style.opacity = "0";
+      element.style.transform = "translateY(24px)";
+
+      inView(element, () => {
+        animate(
+          element,
+          { opacity: [0, 1], y: [24, 0] },
+          {
+            duration: 0.75,
+            delay: Math.min(index * 0.055, 0.3),
+            easing: [0.22, 1, 0.36, 1]
+          }
+        );
+      }, { amount: 0.18 });
+    });
+
+    inView(".capability-grid", () => {
+      animate(
+        ".motion-card",
+        { opacity: [0, 1], y: [28, 0] },
+        {
+          duration: 0.7,
+          delay: stagger(0.12),
+          easing: [0.22, 1, 0.36, 1]
+        }
+      );
+    }, { amount: 0.12 });
+
+    animate(".orb-scene", {
+      y: [0, -12, 0],
+      rotate: [0, 1.5, 0]
+    }, {
+      duration: 8,
+      repeat: Infinity,
+      easing: "ease-in-out"
+    });
+
+    animate(".orb-scene__orbit--outer", {
+      rotate: 360
+    }, {
+      duration: 34,
+      repeat: Infinity,
+      easing: "linear"
+    });
+
+    animate(".orb-scene__orbit--middle", {
+      rotate: -360
+    }, {
+      duration: 25,
+      repeat: Infinity,
+      easing: "linear"
+    });
+
+    animate(".orb-scene__orbit--inner", {
+      rotate: 360
+    }, {
+      duration: 19,
+      repeat: Infinity,
+      easing: "linear"
+    });
+
+    animate(".floating-panel--top", {
+      y: [0, -9, 0]
+    }, {
+      duration: 5,
+      repeat: Infinity,
+      easing: "ease-in-out"
+    });
+
+    animate(".floating-panel--bottom", {
+      y: [0, 8, 0]
+    }, {
+      duration: 6,
+      repeat: Infinity,
+      easing: "ease-in-out"
+    });
+  } else {
+    revealItems.forEach(element => {
+      element.style.opacity = "1";
+      element.style.transform = "none";
+    });
+  }
+
+  // Gentle pointer tilt on the hero illustration.
+  const scene = document.querySelector("#orb-scene");
+
+  if (scene && !reduceMotion &&
+      window.matchMedia("(pointer: fine)").matches) {
+    const visual = scene.closest(".hero-visual");
+
+    visual.addEventListener("pointermove", event => {
+      const rect = visual.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+      scene.style.setProperty("--tilt-x", `${-y * 9}deg`);
+      scene.style.setProperty("--tilt-y", `${x * 11}deg`);
+    });
+
+    visual.addEventListener("pointerleave", () => {
+      scene.style.setProperty("--tilt-x", "0deg");
+      scene.style.setProperty("--tilt-y", "0deg");
+    });
+  }
+</script>
+{% endblock %}

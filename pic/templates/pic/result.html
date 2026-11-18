@@ -1,0 +1,23 @@
+{% extends "pic/base.html" %}
+{% block title %}Scan result — AIMD{% endblock %}
+{% block content %}
+<section class="page-hero shell compact"><div class="eyebrow">ANALYSIS REPORT · #{{ scan.id }}</div><h1>Your image <em>report.</em></h1><p>{{ scan.original_name|default:"Uploaded image" }} · {{ scan.uploaded_at|date:"M j, Y · H:i" }}</p></section>
+<section class="shell report-layout">
+  <div class="report-image"><img src="{{ scan.image.url }}" alt="Uploaded image for analysis"><div class="image-caption">SOURCE IMAGE</div></div>
+  <div class="report-panel">
+    {% if scan.status == "completed" %}
+      {% if scan.result == "ai" %}<div class="result-kicker purple-text">MODEL SIGNAL · AI-GENERATED</div><h2>Likely AI-generated</h2>
+      {% elif scan.result == "real" %}<div class="result-kicker mint-text">MODEL SIGNAL · AUTHENTIC-LIKE</div><h2>Likely authentic</h2>
+      {% else %}<div class="result-kicker amber-text">MODEL SIGNAL · INCONCLUSIVE</div><h2>Not enough confidence</h2>{% endif %}
+      <p class="report-copy">This is a model estimate, not proof of how the image was created or edited.</p>
+      <div class="prob-row"><span>AI-generated likelihood</span><b>{{ scan.ai_probability|floatformat:1 }}%</b></div><div class="prob-track"><span class="prob-ai" style="width:{{ scan.ai_probability }}%"></span></div>
+      <div class="prob-row"><span>Authentic likelihood</span><b>{{ scan.real_probability|floatformat:1 }}%</b></div><div class="prob-track"><span class="prob-real" style="width:{{ scan.real_probability }}%"></span></div>
+      <div class="confidence-line">Top-class confidence <b>{{ scan.confidence|floatformat:1 }}%</b>{% if scan.processing_ms %}<span> · {{ scan.processing_ms }} ms</span>{% endif %}</div>
+      <div class="notice small-notice"><span>!</span><p><b>Tampering status: not assessed.</b> This model was trained only on AI-art and real-art classes. It cannot reliably detect AI edits, face swaps, inpainting or other manipulation.</p></div>
+    {% else %}
+      <div class="result-kicker amber-text">ANALYSIS FAILED</div><h2>We couldn't process this image.</h2><p class="report-copy">{{ scan.error_message|default:"Check that TensorFlow is installed and the model file is in the models folder." }}</p>
+    {% endif %}
+    <div class="report-actions"><a class="btn btn-primary" href="{% url 'scan' %}">Scan another image</a><a class="btn btn-quiet" href="{% url 'history' %}">View history</a></div>
+  </div>
+</section>
+{% endblock %}

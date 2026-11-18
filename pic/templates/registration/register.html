@@ -1,0 +1,5 @@
+{% extends "pic/base.html" %}
+{% block title %}Create account — AIMD{% endblock %}
+{% block content %}
+<section class="auth-shell"><div class="auth-card"><div class="eyebrow">CREATE YOUR WORKSPACE</div><h1>Start with <em>AIMD.</em></h1><p>Create an account to save your scans and revisit results.</p>{% if error %}<div class="field-error">{{ error }}</div>{% endif %}<form method="post">{% csrf_token %}<label class="form-label">Your name<input class="form-input" name="name" required autocomplete="name"></label><label class="form-label">Email address<input class="form-input" type="email" name="email" required autocomplete="email"></label><label class="form-label">Password<input class="form-input" type="password" name="password" minlength="8" required autocomplete="new-password"></label><label class="form-label">Confirm password<input class="form-input" type="password" name="confirm_password" minlength="8" required autocomplete="new-password"></label><button class="btn btn-primary full-width" type="submit">Create account ↗</button></form><p class="auth-switch">Already registered? <a href="{% url 'login' %}">Sign in</a></p></div></section>
+{% endblock %}
