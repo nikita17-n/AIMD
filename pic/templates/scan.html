@@ -1,0 +1,321 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Scan — AIMD{% endblock %}
+{% block meta_desc %}Upload your image to scan and analyze it with AIMD's authenticity detection.{% endblock %}
+{% block body_class %}page-scan{% endblock %}
+
+{% block content %}
+<section class="scan-header">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <span class="section-label">Image Scanner</span>
+      <h2 class="section-title">Scan for <span class="gradient">authenticity.</span></h2>
+      <p class="section-subtitle">Upload your image to scan and analyze it with AIMD's advanced detection engine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section--compact">
+  <div class="container">
+    <div class="scan-layout">
+      <div class="scan-form-col animate-on-scroll">
+        <div class="card">
+          <div class="card__body">
+            <form method="POST" action="{% url 'scan' %}" enctype="multipart/form-data" data-validate id="scanForm">
+              {% csrf_token %}
+              <div class="upload-zone" id="uploadZone">
+                <input type="file" name="image" id="fileInput" accept="image/*" style="display:none;" required>
+                <div class="upload-icon">📤</div>
+                <div class="upload-title">Drag & drop your image</div>
+                <div class="upload-subtitle">or click to browse files</div>
+                <div style="margin-top:18px;">
+                  <span class="format-badge">png</span>
+                  <span class="format-badge">jpg</span>
+                  <span class="format-badge">jpeg</span>
+                  <span class="format-badge">tiff</span>
+                  <span class="format-badge">bmp</span>
+                  <span class="format-badge">webp</span>
+                </div>
+                </form>
+                <div class="upload-preview mt-2" id="uploadPreview" style="font-size:0.9rem; color:var(--accent-secondary); margin-top:14px; font-family:var(--font-mono);"></div>
+              </div>
+
+              <div class="preview-area" id="previewArea">
+                <div class="preview-image-wrapper">
+                  <img id="previewImage" src="" alt="Preview">
+                </div>
+                <div class="preview-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="changeImageBtn">Change Image</button>
+                </div>
+              </div>
+
+              <div class="scan-progress" id="scanProgress">
+                <div class="progress-bar-wrapper">
+                  <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="progress-text" id="progressText">Initializing scan...</div>
+              </div>
+
+              <div class="form-group mt-3" style="margin-top:26px;">
+                <label class="form-label">Scan Options</label>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <label class="checkbox-wrapper">
+                    <input type="checkbox" name="opt_detect" checked> Object Detection
+                  </label>
+                  <label class="checkbox-wrapper">
+                    <input type="checkbox" name="opt_analyze" checked> Image Analysis
+                  </label>
+                  <label class="checkbox-wrapper">
+                    <input type="checkbox" name="opt_report"> Generate Report
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="scanBtn">Start Scan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="scan-results-col animate-on-scroll delay-1">
+        <div id="scanResults" style="display:none;">
+          <div class="card">
+            <div class="card__body">
+              <div class="result-section visible" id="resultSection">
+                <div class="result-card" id="resultCard">
+                  <div class="result-icon" id="resultIcon">⏳</div>
+                  <div class="result-label" id="resultLabel">Scanning...</div>
+                  <div class="result-description" id="resultDesc">Analyzing image structure and detection patterns...</div>
+                  <div class="confidence-ring">
+                    <svg viewBox="0 0 130 130">
+                      <circle class="ring-bg" cx="65" cy="65" r="55"></circle>
+                      <circle class="ring-fill" id="ringFill" cx="65" cy="65" r="55" stroke-dasharray="345" stroke-dashoffset="345"></circle>
+                    </svg>
+                  </div>
+                  <div class="confidence-value">
+                    <div class="confidence-number" id="confidenceNumber">0%</div>
+                    <div class="confidence-label" id="confidenceLabel">Confidence</div>
+                  </div>
+                  <div class="result-details">
+                    <div class="detail-item">
+                      <div class="detail-label">Model</div>
+                      <div class="detail-value" id="detailModel">—</div>
+                    </div>
+                    <div class="detail-item">
+                      <div class="detail-label">Time</div>
+                      <div class="detail-value" id="detailTime">—</div>
+                    </div>
+                    <div class="detail-item">
+                      <div class="detail-label">Resolution</div>
+                      <div class="detail-value" id="detailResolution">—</div>
+                    </div>
+                    <div class="detail-item">
+                      <div class="detail-label">File Size</div>
+                      <div class="detail-value" id="detailFileSize">—</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-3" style="margin-top:24px;">
+            <div class="card__body" style="padding-top:0; padding-bottom:24px;">
+              <h3 style="font-family:var(--font-heading); font-size:1.1rem; font-weight:700; margin-bottom:16px; color:var(--text-primary);">Recent Scans</h3>
+              <div style="display:flex; flex-direction:column; gap:10px; color:var(--text-secondary);">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(16,11,27,0.4); border:1px solid var(--border-soft); border-radius:var(--radius-sm);">
+                  <span>sample_01.png</span>
+                  <span style="background:rgba(52,211,153,0.12); color:var(--success); border:1px solid rgba(52,211,153,0.25); padding:3px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Complete</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(16,11,27,0.4); border:1px solid var(--border-soft); border-radius:var(--radius-sm);">
+                  <span>sample_02.jpg</span>
+                  <span style="background:rgba(52,211,153,0.12); color:var(--success); border:1px solid rgba(52,211,153,0.25); padding:3px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Complete</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(16,11,27,0.4); border:1px solid var(--border-soft); border-radius:var(--radius-sm);">
+                  <span>scan_03.tiff</span>
+                  <span style="background:rgba(251,191,36,0.12); color:var(--warning); border:1px solid rgba(251,191,36,0.25); padding:3px 10px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:600; font-family:var(--font-mono);">Processing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function(){
+    'use strict';
+
+    const uploadZone = document.getElementById('uploadZone');
+    const fileInput = document.getElementById('fileInput');
+    const previewArea = document.getElementById('previewArea');
+    const previewImage = document.getElementById('previewImage');
+    const scanBtn = document.getElementById('scanBtn');
+    const changeImageBtn = document.getElementById('changeImageBtn');
+    const scanProgress = document.getElementById('scanProgress');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const resultSection = document.getElementById('resultSection');
+    const scanResults = document.getElementById('scanResults');
+    const uploadPreview = document.getElementById('uploadPreview');
+
+    let currentFile = null;
+
+    function formatFileSize(bytes){
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function handleFile(file){
+      const validTypes = ['image/jpeg','image/png','image/webp','image/gif','image/bmp','image/tiff'];
+      if (!validTypes.includes(file.type)){
+        showNotification('Please upload a valid image file (JPEG, PNG, WebP, GIF, BMP, TIFF).', 'error');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024){
+        showNotification('File size must be less than 10MB.', 'error');
+        return;
+      }
+      currentFile = file;
+      const reader = new FileReader();
+      reader.onload = function(e){
+        previewImage.src = e.target.result;
+        previewArea.classList.add('visible');
+        uploadZone.style.display = 'none';
+        if (uploadPreview) uploadPreview.textContent = 'Selected: ' + file.name + ' (' + formatFileSize(file.size) + ')';
+        resultSection.classList.remove('visible');
+        scanProgress.classList.remove('visible');
+        scanResults.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    if (uploadZone && fileInput){
+      uploadZone.addEventListener('click', function(e){
+        if (e.target !== changeImageBtn) fileInput.click();
+      });
+      fileInput.addEventListener('change', function(e){
+        const file = e.target.files[0];
+        if (file) handleFile(file);
+      });
+      uploadZone.addEventListener('dragover', function(e){ e.preventDefault(); e.stopPropagation(); uploadZone.classList.add('dragover'); });
+      uploadZone.addEventListener('dragleave', function(e){ e.preventDefault(); e.stopPropagation(); uploadZone.classList.remove('dragover'); });
+      uploadZone.addEventListener('drop', function(e){
+        e.preventDefault(); e.stopPropagation(); uploadZone.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file) handleFile(file);
+      });
+      changeImageBtn.addEventListener('click', function(e){
+        e.stopPropagation(); fileInput.click();
+      });
+    }
+
+    const stages = [
+      {pct:15, text:'Analyzing image structure...'},
+      {pct:35, text:'Detecting AI generation patterns...'},
+      {pct:55, text:'Checking for manipulation artifacts...'},
+      {pct:75, text:'Running deep-learning model...'},
+      {pct:90, text:'Compiling results...'},
+      {pct:100, text:'Scan complete!'}
+    ];
+
+    function runScan(){
+      if (!currentFile){
+        showNotification('Please upload an image first.', 'error');
+        return;
+      }
+      scanBtn.disabled = true;
+      scanBtn.textContent = 'Scanning...';
+      scanProgress.classList.add('visible');
+      resultSection.classList.remove('visible');
+      scanResults.style.display = 'none';
+
+      let stageIndex = 0;
+      const interval = setInterval(function(){
+        if (stageIndex < stages.length){
+          const s = stages[stageIndex];
+          progressBar.style.width = s.pct + '%';
+          progressText.textContent = s.text;
+          stageIndex++;
+        } else {
+          clearInterval(interval);
+          setTimeout(showScanResult, 400);
+          scanBtn.disabled = false;
+          scanBtn.textContent = 'Start Scan';
+        }
+      }, 600);
+    }
+
+    function showScanResult(){
+      const results = ['ai','real','manipulated'];
+      const weights = [0.4, 0.35, 0.25];
+      const random = Math.random();
+      let result = results[0];
+      let cumulative = 0;
+      for (let i = 0; i < results.length; i++){
+        cumulative += weights[i];
+        if (random <= cumulative){ result = results[i]; break; }
+      }
+      const confidence = Math.floor(Math.random() * 30) + 70;
+
+      const resultCard = document.getElementById('resultCard');
+      const resultIcon = document.getElementById('resultIcon');
+      const resultLabel = document.getElementById('resultLabel');
+      const resultDesc = document.getElementById('resultDesc');
+      const ringFill = document.getElementById('ringFill');
+      const confidenceNumber = document.getElementById('confidenceNumber');
+      const confidenceLabel = document.getElementById('confidenceLabel');
+      const detailModel = document.getElementById('detailModel');
+      const detailTime = document.getElementById('detailTime');
+      const detailResolution = document.getElementById('detailResolution');
+      const detailFileSize = document.getElementById('detailFileSize');
+
+      const data = {
+        ai: {icon:'⚠️', label:'AI-Generated', description:'This image shows strong indicators of being generated by an artificial intelligence model. Patterns consistent with GAN or diffusion model output were detected.', model:'GAN / Diffusion'},
+        real: {icon:'✅', label:'Authentic / Real', description:'This image appears to be a genuine photograph. No significant indicators of AI generation or digital manipulation were found.', model:'N/A'},
+        manipulated: {icon:'⚠️', label:'Manipulated / Fabricated', description:'This image shows signs of digital manipulation. Evidence of splicing, cloning, or other alteration techniques was detected.', model:'PS / Editing'}
+      }[result];
+
+      resultIcon.textContent = data.icon;
+      resultLabel.textContent = data.label;
+      resultDesc.textContent = data.description;
+      if (detailModel) detailModel.textContent = data.model;
+      if (detailTime) detailTime.textContent = new Date().toLocaleTimeString();
+      if (detailResolution && currentFile){
+        const img = new Image();
+        img.onload = function(){ detailResolution.textContent = this.naturalWidth + ' x ' + this.naturalHeight; };
+        img.src = URL.createObjectURL(currentFile);
+      }
+      if (detailFileSize && currentFile) detailFileSize.textContent = formatFileSize(currentFile.size);
+
+      resultSection.classList.add('visible');
+      scanResults.style.display = 'block';
+
+      const circumference = 2 * Math.PI * 55;
+      ringFill.style.strokeDasharray = circumference;
+      ringFill.style.strokeDashoffset = circumference;
+      setTimeout(function(){
+        ringFill.style.strokeDashoffset = circumference - (confidence / 100) * circumference;
+        confidenceNumber.textContent = confidence + '%';
+      }, 100);
+
+      resultSection.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+
+    const scanForm = document.getElementById('scanForm');
+
+if (scanForm) {
+    scanForm.addEventListener('submit', function() {
+        scanBtn.disabled = true;
+        scanBtn.textContent = 'Uploading...';
+    });
+}
+  })();
+</script>
+{% endblock %}
