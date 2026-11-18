@@ -5,8 +5,16 @@ from pathlib import Path
 import tempfile
 import os
 
-from pic.detector import detect_image
+import os
+os.environ.setdefault(
+    "DJANGO_SETTINGS_MODULE",
+    "AIMD.settings"
+)
 
+import django
+django.setup()
+
+from pic.detector import detect_image
 app = FastAPI(title="AIMD AI Detection API")
 
 
