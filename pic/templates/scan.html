@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Scan — AIMD{% endblock %}
@@ -21,10 +22,10 @@
       <div class="scan-form-col animate-on-scroll">
         <div class="card">
           <div class="card__body">
-            <form method="POST" action="#" enctype="multipart/form-data" data-validate id="scanForm">
+            <form method="POST" action="{% url 'scan' %}" enctype="multipart/form-data" data-validate id="scanForm">
               {% csrf_token %}
               <div class="upload-zone" id="uploadZone">
-                <input type="file" name="scan-image" id="fileInput" accept="image/*" style="display:none;" required>
+                <input type="file" name="image" id="fileInput" accept="image/*" style="display:none;" required>
                 <div class="upload-icon">📤</div>
                 <div class="upload-title">Drag & drop your image</div>
                 <div class="upload-subtitle">or click to browse files</div>
@@ -36,6 +37,7 @@
                   <span class="format-badge">bmp</span>
                   <span class="format-badge">webp</span>
                 </div>
+                </form>
                 <div class="upload-preview mt-2" id="uploadPreview" style="font-size:0.9rem; color:var(--accent-secondary); margin-top:14px; font-family:var(--font-mono);"></div>
               </div>
 
@@ -307,12 +309,13 @@
     }
 
     const scanForm = document.getElementById('scanForm');
-    if (scanForm){
-      scanForm.addEventListener('submit', function(e){
-        e.preventDefault();
-        runScan();
-      });
-    }
+
+if (scanForm) {
+    scanForm.addEventListener('submit', function() {
+        scanBtn.disabled = true;
+        scanBtn.textContent = 'Uploading...';
+    });
+}
   })();
 </script>
 {% endblock %}

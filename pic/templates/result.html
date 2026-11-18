@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Image Scan Result</h1>
+
+    {% if scan.status == 'completed' %}
+        <h2>Scan Completed</h2>
+        <p>Result: {{ scan.result }}</p>
+        <p>Confidence: {{ scan.confidence }}%</p>
+    {% else %}
+        <h2>Scan Pending</h2>
+        <p>Your image is waiting for AI analysis.</p>
+    {% endif %}
+
+    <a href="{% url 'scans' %}">Scan Another Image</a>
+</div>
+
+{% endblock %}
