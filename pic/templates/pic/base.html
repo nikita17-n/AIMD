@@ -3,15 +3,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var key = "aimd:curtain";
+      try {
+        var target = sessionStorage.getItem(key);
+        if (!target || target !== location.pathname) return;
+        sessionStorage.removeItem(key);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.documentElement.classList.add("curtain-covering");
+        window.setTimeout(function () {
+          if (!window.__aimdCurtainReady) {
+            document.documentElement.classList.remove("curtain-covering");
+          }
+        }, 4000);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="{% block meta_desc %}AIMD — AI Media Detection for image authenticity analysis.{% endblock %}">
   <title>{% block title %}AIMD — AI Media Detection{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/curtain.css' %}">
   {% block extra_css %}{% endblock %}
 </head>
 <body>
+  <div id="pixel-curtain" class="pixel-curtain" aria-hidden="true">
+    <div class="pixel-curtain__grid"></div>
+  </div>
   <!-- AIMD Liquid Cursor -->
 <div id="liquid-cursor">
     <div class="liquid-shell"></div>
@@ -48,6 +69,8 @@
 <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-symbol">A</span><span>AIMD</span></a><p>Image authenticity analysis, with transparency about what the model can and cannot tell you.</p><span>© {% now "Y" %} AIMD</span></div></footer>
 <script src="{% static 'js/app.js' %}"></script>
 {% block extra_js %}{% endblock %}
+<script src="{% static 'js/vendor/motion.js' %}" defer></script>
+<script src="{% static 'js/page-transition.js' %}" defer></script>
 <script src="{% static 'js/hero-orb.js' %}" defer></script>
 <script src="{% static 'js/liquid-cursor.js' %}"></script>
 <script src="{% static 'js/cursor-glow.js' %}"></script>
