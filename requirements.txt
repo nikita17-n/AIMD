@@ -7,3 +7,5 @@ python-dotenv>=1.0
 uvicorn
 fastapi
 python-multipart
+gunicorn
+whitenoise
