@@ -26,9 +26,13 @@ SECRET_KEY = 'django-insecure-dz7fgz5mmi*@hjf%*8as(l_s!ri2z(xfiaj!ggy-w+u(9b5w$t
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "your-django-service.onrender.com",
+    "aimd-yeiw.onrender.com",
     "localhost",
     "127.0.0.1",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://aimd-yeiw.onrender.com",
 ]
 
 
