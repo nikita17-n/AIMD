@@ -35,7 +35,6 @@ CSRF_TRUSTED_ORIGINS = [
     'https://ai-md-gamma.vercel.app',
 ]
 
-
 # Application definition
 
 INSTALLED_APPS = [
