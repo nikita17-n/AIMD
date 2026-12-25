@@ -1,5 +1,65 @@
 {% extends "pic/base.html" %}
 {% block title %}Create account — AIMD{% endblock %}
 {% block content %}
-<section class="auth-shell"><div class="auth-card"><div class="eyebrow">CREATE YOUR WORKSPACE</div><h1>Start with <em>AIMD.</em></h1><p>Create an account to save your scans and revisit results.</p>{% if error %}<div class="field-error">{{ error }}</div>{% endif %}<form method="post">{% csrf_token %}<label class="form-label">Your name<input class="form-input" name="name" required autocomplete="name"></label><label class="form-label">Email address<input class="form-input" type="email" name="email" required autocomplete="email"></label><label class="form-label">Password<input class="form-input" type="password" name="password" minlength="8" required autocomplete="new-password"></label><label class="form-label">Confirm password<input class="form-input" type="password" name="confirm_password" minlength="8" required autocomplete="new-password"></label><button class="btn btn-primary full-width" type="submit">Create account ↗</button></form><p class="auth-switch">Already registered? <a href="{% url 'login' %}">Sign in</a></p></div></section>
+<section class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> CREATE YOUR WORKSPACE</div>
+      <h1>Start with <em>AIMD.</em></h1>
+      <p>Create an account to save your scans and revisit results.</p>
+    </div>
+
+    {% if error %}<div class="field-error auth-error" role="alert">{{ error }}</div>{% endif %}
+
+    <form method="post" action="{% url 'register' %}" class="auth-form" data-loading-form>
+      {% csrf_token %}
+      <div class="form-field">
+        <label class="form-label" for="register-name">Your name</label>
+        <div class="input-shell">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg>
+          </span>
+          <input class="form-input" id="register-name" type="text" name="name" placeholder="Your name" required autocomplete="name">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="register-email">Email address</label>
+        <div class="input-shell">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m4 7 8 6 8-6"></path></svg>
+          </span>
+          <input class="form-input" id="register-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="register-password">Password</label>
+        <div class="input-shell input-shell--password">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v2.5"></path></svg>
+          </span>
+          <input class="form-input" id="register-password" type="password" name="password" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password" aria-describedby="register-password-hint">
+          <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <span class="field-hint" id="register-password-hint">Use at least 8 characters for your password.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="register-confirm">Confirm password</label>
+        <div class="input-shell input-shell--password">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v2.5"></path></svg>
+          </span>
+          <input class="form-input" id="register-confirm" type="password" name="confirm_password" placeholder="Re-enter your password" minlength="8" required autocomplete="new-password">
+          <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary full-width" type="submit" data-loading-label="Creating account…">Create account <span aria-hidden="true">↗</span></button>
+    </form>
+
+    <p class="auth-switch">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+</section>
 {% endblock %}

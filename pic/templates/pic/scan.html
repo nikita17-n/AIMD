@@ -1,19 +1,62 @@
 {% extends "pic/base.html" %}
 {% block title %}New image scan — AIMD{% endblock %}
 {% block content %}
-<section class="page-hero shell compact"><div class="eyebrow">NEW ANALYSIS</div><h1>Inspect an <em>image.</em></h1><p>Upload a JPG, PNG or WEBP image. Maximum file size: 10 MB.</p></section>
+<section class="page-hero shell compact">
+  <div class="eyebrow">NEW ANALYSIS</div>
+  <h1>Inspect an <em>image.</em></h1>
+  <p>Upload a JPG, PNG or WEBP image. Maximum file size: 10 MB.</p>
+</section>
+
 <section class="shell scan-shell">
-  <form method="post" enctype="multipart/form-data" class="upload-card" id="scanForm">
+  <form method="post" enctype="multipart/form-data" class="upload-card" id="scanForm" data-loading-form data-reveal>
     {% csrf_token %}
+    <div class="upload-head">
+      <div>
+        <div class="eyebrow">UPLOAD SOURCE</div>
+        <h2>Choose an image to inspect</h2>
+      </div>
+      <span class="upload-limit">MAX 10 MB</span>
+    </div>
+
     <label class="dropzone" for="id_image" id="dropzone">
-      <span class="upload-symbol">↑</span><strong>Drop your image here</strong><span>or browse files from your device</span>
       {{ form.image }}
-      <small id="fileName">JPG · PNG · WEBP / UP TO 10 MB</small>
+      <span class="upload-empty" id="uploadEmpty">
+        <span class="upload-symbol" aria-hidden="true">↑</span>
+        <strong>Drop your image here</strong>
+        <span class="upload-sub">or browse files from your device</span>
+        <span class="upload-browse" aria-hidden="true">Browse files</span>
+        <small class="upload-hint" id="fileName">JPG · PNG · WEBP / UP TO 10 MB</small>
+      </span>
+      <span class="upload-preview" id="uploadPreview" hidden>
+        <img id="uploadPreviewImg" alt="">
+        <span class="upload-preview__copy">
+          <span class="upload-preview__eyebrow">SELECTED IMAGE</span>
+          <strong id="uploadPreviewName"></strong>
+          <small id="uploadPreviewMeta"></small>
+          <span class="upload-change">Choose another image</span>
+        </span>
+      </span>
     </label>
-    {% if form.image.errors %}<div class="field-error">{{ form.image.errors }}</div>{% endif %}
-    <div class="scan-consent"><span>ⓘ</span><p>Your image is stored in your account's scan history. Do not upload sensitive images unless you have the right to do so.</p></div>
-    <button class="btn btn-primary full-width" type="submit" id="scanSubmit">Run image analysis <span>↗</span></button>
+    <div class="upload-error" id="uploadError" role="alert" hidden></div>
+    <span class="sr-only" id="uploadStatus" aria-live="polite"></span>
+    {% if form.image.errors %}<div class="field-error upload-field-error" role="alert">{{ form.image.errors|join:", " }}</div>{% endif %}
+
+    <div class="scan-consent">
+      <span aria-hidden="true">ⓘ</span>
+      <p>Your image is stored in your account's scan history. Do not upload sensitive images unless you have the right to do so.</p>
+    </div>
+    <button class="btn btn-primary full-width" type="submit" id="scanSubmit" data-loading-label="Analyzing image…">Run image analysis <span aria-hidden="true">↗</span></button>
   </form>
-  <aside class="scan-aside"><div class="eyebrow">WHAT YOU'LL GET</div><h3>A probability-led result.</h3><p>The model compares your image with the two categories it was trained on.</p><div class="mini-result"><div><span class="mini-dot purple"></span> AI-generated likelihood</div><div><span class="mini-dot mint"></span> Authentic likelihood</div></div><p class="aside-note">AI manipulation detection is not yet supported by this binary model.</p></aside>
+
+  <aside class="scan-aside" data-reveal>
+    <div class="eyebrow">WHAT YOU'LL GET</div>
+    <h3>A probability-led result.</h3>
+    <p>The model compares your image with the two categories it was trained on.</p>
+    <div class="mini-result">
+      <div><span class="mini-dot purple" aria-hidden="true"></span> AI-generated likelihood</div>
+      <div><span class="mini-dot mint" aria-hidden="true"></span> Authentic likelihood</div>
+    </div>
+    <p class="aside-note">AI manipulation detection is not yet supported by this binary model.</p>
+  </aside>
 </section>
 {% endblock %}

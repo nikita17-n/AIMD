@@ -1,10 +1,46 @@
 {% extends "pic/base.html" %}
 {% block title %}How AIMD works{% endblock %}
 {% block content %}
-<section class="page-hero shell"><div class="eyebrow">ABOUT THE SYSTEM</div><h1>Understand the signal.<br><em>Understand the limits.</em></h1><p>AIMD is an image analysis project built around a MobileNetV2 transfer-learning classifier.</p></section>
+<section class="page-hero shell">
+  <div class="eyebrow">ABOUT THE SYSTEM</div>
+  <h1>Understand the signal.<br><em>Understand the limits.</em></h1>
+  <p>AIMD is an image analysis project built around a MobileNetV2 transfer-learning classifier.</p>
+</section>
+
+<section class="shell about-facts" aria-label="Model at a glance">
+  <div data-reveal>
+    <span>MODEL FAMILY</span>
+    <strong>MobileNetV2</strong>
+    <small>Transfer-learning classifier</small>
+  </div>
+  <div data-reveal>
+    <span>INPUT</span>
+    <strong>224 × 224</strong>
+    <small>RGB, model-side preprocessing</small>
+  </div>
+  <div data-reveal>
+    <span>TRAINING CLASSES</span>
+    <strong>2 classes</strong>
+    <small>AiArtData · RealArt</small>
+  </div>
+  <div data-reveal>
+    <span>INCONCLUSIVE BELOW</span>
+    <strong>60%</strong>
+    <small>Top-class confidence threshold</small>
+  </div>
+</section>
+
 <section class="section shell narrow-copy">
   <h2>Current model pipeline</h2>
-  <ol class="steps"><li><b>Image validation</b><p>Only valid JPG, PNG and WEBP files up to 10 MB are accepted.</p></li><li><b>Standardized input</b><p>The image is converted to RGB and resized to 224 × 224 pixels. The model contains its own MobileNetV2 preprocessing layer.</p></li><li><b>Binary inference</b><p>The sigmoid output is interpreted using the supplied class order: AiArtData, then RealArt.</p></li><li><b>Conservative result</b><p>Predictions below the confidence threshold are shown as inconclusive instead of forcing a label.</p></li></ol>
-  <div class="notice"><span>!</span><p><b>Not a forensic guarantee.</b> Compression, resizing, unfamiliar generators, image edits and dataset bias can affect predictions. The current classifier is not trained to distinguish AI-tampered photos from untouched photos.</p></div>
+  <ol class="steps">
+    <li data-reveal><b>Image validation</b><p>Only valid JPG, PNG and WEBP files up to 10 MB are accepted.</p></li>
+    <li data-reveal><b>Standardized input</b><p>The image is converted to RGB and resized to 224 × 224 pixels. The model contains its own MobileNetV2 preprocessing layer.</p></li>
+    <li data-reveal><b>Binary inference</b><p>The sigmoid output is interpreted using the supplied class order: AiArtData, then RealArt.</p></li>
+    <li data-reveal><b>Conservative result</b><p>Predictions below the confidence threshold are shown as inconclusive instead of forcing a label.</p></li>
+  </ol>
+  <div class="notice" data-reveal>
+    <span aria-hidden="true">!</span>
+    <p><b>Not a forensic guarantee.</b> Compression, resizing, unfamiliar generators, image edits and dataset bias can affect predictions. The current classifier is not trained to distinguish AI-tampered photos from untouched photos.</p>
+  </div>
 </section>
 {% endblock %}

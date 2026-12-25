@@ -3,79 +3,98 @@
 {% block content %}
 <section class="hero shell">
   <div class="hero-copy">
-    <div class="eyebrow"><span class="live-dot"></span> IMAGE AUTHENTICITY INTELLIGENCE</div>
+    <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> IMAGE AUTHENTICITY INTELLIGENCE</div>
     <h1>See beyond the <em>pixels.</em></h1>
     <p class="hero-lead">A clearer signal in a world of synthetic media. Analyze images for AI-generated patterns with a transparent, model-powered workflow.</p>
     <div class="hero-actions">
-      {% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'scan' %}">Analyze an image <span>↗</span></a>
-      {% else %}<a class="btn btn-primary" href="{% url 'register' %}">Get started <span>↗</span></a><a class="btn btn-quiet" href="{% url 'login' %}">Sign in</a>{% endif %}
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary" href="{% url 'scan' %}">Analyze an image <span aria-hidden="true">↗</span></a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'register' %}">Get started <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-quiet" href="{% url 'login' %}">Sign in</a>
+      {% endif %}
     </div>
-    <div class="hero-footnote"><span>01</span> AI-generated vs. authentic image classification <span class="dot-sep">•</span> Private scan history</div>
+    <div class="hero-footnote"><span>01</span> AI-generated vs. authentic image classification <span class="dot-sep" aria-hidden="true">•</span> Private scan history</div>
   </div>
-  
 
-<div class="hero-art" aria-label="Abstract image analysis illustration">
-
+  <div class="hero-art" role="img" aria-label="Abstract AIMD image analysis illustration with a glowing core and orbiting rings">
     <div class="art-scene" id="art-scene">
-
-        <div class="art-orbit orbit-one">
-            <span class="orbit-star"></span>
-        </div>
-
-        <div class="art-orbit orbit-two">
-            <span class="orbit-star"></span>
-        </div>
-
-        <div class="art-orbit orbit-three">
-            <span class="orbit-star"></span>
-        </div>
-
-        <div class="art-core">
-            <div class="core-grid"></div>
-            <div class="core-glow"></div>
-
-            <span class="core-label">
-                AIMD<br><b>VISION</b>
-            </span>
-
-            <i></i>
-        </div>
-
-        <div class="orb-sparkles">
-            <span>✦</span>
-            <span>✧</span>
-            <span>✦</span>
-            <span>✧</span>
-            <span>✦</span>
-            <span>✧</span>
-            <span>·</span>
-            <span>✦</span>
-        </div>
-
+      <div class="art-orbit orbit-one">
+        <span class="orbit-star"></span>
+      </div>
+      <div class="art-orbit orbit-two">
+        <span class="orbit-star"></span>
+      </div>
+      <div class="art-orbit orbit-three">
+        <span class="orbit-star"></span>
+      </div>
+      <div class="art-core">
+        <div class="core-grid"></div>
+        <div class="core-glow"></div>
+        <span class="core-label">AIMD<br><b>VISION</b></span>
+        <i></i>
+      </div>
+      <div class="orb-sparkles" aria-hidden="true">
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>·</span>
+        <span>✦</span>
+      </div>
     </div>
 
     <div class="scan-chip chip-top">
-        <span class="chip-dot"></span> IMAGE SIGNAL
-        <b>ACTIVE</b>
+      <span class="chip-dot" aria-hidden="true"></span> IMAGE SIGNAL
+      <b>ACTIVE</b>
     </div>
-
     <div class="scan-chip chip-bottom">
-        <span>MODEL OUTPUT</span>
-        <b>01 / 02</b>
+      <span>MODEL OUTPUT</span>
+      <b>01 / 02</b>
     </div>
-
-</div>
-
-
-</section>
-<section class="trust-strip shell"><div><b>01</b><span>Upload an image</span></div><div><b>02</b><span>Run model inference</span></div><div><b>03</b><span>Review probabilities</span></div><div><b>04</b><span>Keep your scan history</span></div></section>
-<section class="section shell">
-  <div class="section-heading"><div><div class="eyebrow">CAPABILITIES</div><h2>Useful signals.<br><em>No false promises.</em></h2></div><p>AIMD currently runs a binary classifier trained on AI-art and real-art image folders. Results are probabilistic—not proof of provenance.</p></div>
-  <div class="feature-grid">
-    <article class="feature-card"><span class="feature-no">01 / ANALYZE</span><div class="feature-icon">⌁</div><h3>AI image classification</h3><p>Estimate whether an uploaded image resembles the AI-generated or authentic examples used to train the model.</p></article>
-    <article class="feature-card"><span class="feature-no">02 / EXPLAIN</span><div class="feature-icon">◌</div><h3>Probability breakdown</h3><p>Review both class probabilities and see when the model is not confident enough to make a call.</p></article>
-    <article class="feature-card"><span class="feature-no">03 / ORGANIZE</span><div class="feature-icon">▤</div><h3>Private scan history</h3><p>Sign in to keep your scans and revisit previous results from your own dashboard.</p></article>
   </div>
-  <div class="notice"><span>!</span><p><b>Important limitation</b> — the supplied model has only two training classes: <i>AiArtData</i> and <i>RealArt</i>. It does not yet identify AI-tampered or AI-edited images as a separate class. A dedicated tampering dataset and model are needed for that capability.</p></div>
+</section>
+
+<section class="trust-strip shell" aria-label="AIMD workflow" data-reveal>
+  <div><b>01</b><span>Upload an image</span></div>
+  <div><b>02</b><span>Run model inference</span></div>
+  <div><b>03</b><span>Review probabilities</span></div>
+  <div><b>04</b><span>Keep your scan history</span></div>
+</section>
+
+<section class="section shell">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">CAPABILITIES</div>
+      <h2>Useful signals.<br><em>No false promises.</em></h2>
+    </div>
+    <p>AIMD currently runs a binary classifier trained on AI-art and real-art image folders. Results are probabilistic—not proof of provenance.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card" data-reveal>
+      <span class="feature-no">01 / ANALYZE</span>
+      <div class="feature-icon" aria-hidden="true">⌁</div>
+      <h3>AI image classification</h3>
+      <p>Estimate whether an uploaded image resembles the AI-generated or authentic examples used to train the model.</p>
+    </article>
+    <article class="feature-card" data-reveal>
+      <span class="feature-no">02 / EXPLAIN</span>
+      <div class="feature-icon" aria-hidden="true">◌</div>
+      <h3>Probability breakdown</h3>
+      <p>Review both class probabilities and see when the model is not confident enough to make a call.</p>
+    </article>
+    <article class="feature-card" data-reveal>
+      <span class="feature-no">03 / ORGANIZE</span>
+      <div class="feature-icon" aria-hidden="true">▤</div>
+      <h3>Private scan history</h3>
+      <p>Sign in to keep your scans and revisit previous results from your own dashboard.</p>
+    </article>
+  </div>
+  <div class="notice" data-reveal>
+    <span aria-hidden="true">!</span>
+    <p><b>Important limitation</b> — the supplied model has only two training classes: <i>AiArtData</i> and <i>RealArt</i>. It does not yet identify AI-tampered or AI-edited images as a separate class. A dedicated tampering dataset and model are needed for that capability.</p>
+  </div>
 </section>
 {% endblock %}

@@ -1,6 +1,34 @@
 {% extends "pic/base.html" %}
 {% block title %}Contact AIMD{% endblock %}
 {% block content %}
-<section class="page-hero shell compact"><div class="eyebrow">CONTACT</div><h1>Let's talk <em>images.</em></h1><p>Questions, feedback or ideas for improving AIMD? Send us a note.</p></section>
-<section class="shell contact-shell"><div class="contact-intro"><h2>We'd love to<br>hear from you.</h2><p>Your message is saved securely for the AIMD team to review.</p></div><form method="post" class="contact-form">{% csrf_token %}{% for field in form %}<label class="form-label">{{ field.label }}{{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}</label>{% endfor %}<button class="btn btn-primary" type="submit">Send message ↗</button></form></section>
+<section class="page-hero shell compact">
+  <div class="eyebrow">CONTACT</div>
+  <h1>Let's talk <em>images.</em></h1>
+  <p>Questions, feedback or ideas for improving AIMD? Send us a note.</p>
+</section>
+
+<section class="shell contact-shell">
+  <div class="contact-intro" data-reveal>
+    <h2>We'd love to<br>hear from you.</h2>
+    <p>Your message is saved securely for the AIMD team to review.</p>
+    <ul class="contact-points" aria-label="Topics you can contact us about">
+      <li>Questions</li>
+      <li>Feedback</li>
+      <li>Ideas</li>
+    </ul>
+  </div>
+
+  <form method="post" class="contact-form" data-loading-form data-reveal>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="field-error" role="alert">{{ form.non_field_errors|join:", " }}</div>{% endif %}
+    {% for field in form %}
+      <div class="form-field">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<span class="field-error" role="alert">{{ field.errors|join:", " }}</span>{% endif %}
+      </div>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit" data-loading-label="Sending message…">Send message <span aria-hidden="true">↗</span></button>
+  </form>
+</section>
 {% endblock %}

@@ -1,19 +1,61 @@
 {% extends "pic/base.html" %}
 {% block title %}Dashboard — AIMD{% endblock %}
 {% block content %}
-<section class="page-hero shell compact"><div class="eyebrow">YOUR WORKSPACE</div><h1>Good to see you, <em>{{ user.first_name|default:user.email|default:user.username }}.</em></h1><p>Your image analysis activity, all in one place.</p></section>
+<section class="page-hero shell compact">
+  <div class="eyebrow">YOUR WORKSPACE</div>
+  <h1>Good to see you, <em>{{ user.first_name|default:user.email|default:user.username }}.</em></h1>
+  <p>Your image analysis activity, all in one place.</p>
+</section>
+
 <section class="shell dashboard-shell">
   <div class="stats-grid">
-    <div class="stat-card"><span>TOTAL SCANS</span><strong>{{ total_scans }}</strong><small>Images analyzed</small></div>
-    <div class="stat-card"><span>AI-GENERATED</span><strong>{{ ai_images }}</strong><small>Classified as AI-like</small></div>
-    <div class="stat-card"><span>AUTHENTIC-LIKE</span><strong>{{ real_images }}</strong><small>Classified as real-like</small></div>
-    <div class="stat-card"><span>INCONCLUSIVE</span><strong>{{ inconclusive }}</strong><small>Below confidence threshold</small></div>
+    <div class="stat-card" data-reveal><span>TOTAL SCANS</span><strong>{{ total_scans }}</strong><small>Images analyzed</small></div>
+    <div class="stat-card" data-reveal><span>AI-GENERATED</span><strong>{{ ai_images }}</strong><small>Classified as AI-like</small></div>
+    <div class="stat-card" data-reveal><span>AUTHENTIC-LIKE</span><strong>{{ real_images }}</strong><small>Classified as real-like</small></div>
+    <div class="stat-card" data-reveal><span>INCONCLUSIVE</span><strong>{{ inconclusive }}</strong><small>Below confidence threshold</small></div>
   </div>
-  <div class="table-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Your latest scans</h2></div><a class="btn btn-primary" href="{% url 'scan' %}">New scan ↗</a></div>
-  <div class="data-table-wrap"><table class="data-table"><thead><tr><th>IMAGE</th><th>DATE</th><th>STATUS</th><th>RESULT</th><th>CONFIDENCE</th><th></th></tr></thead><tbody>
-  {% for item in scans %}<tr><td><div class="file-cell"><img src="{{ item.image.url }}" alt=""><span>{{ item.original_name|default:"Image upload" }}</span></div></td><td>{{ item.uploaded_at|date:"M j, Y" }}</td><td><span class="status-pill {{ item.status }}">{{ item.get_status_display }}</span></td><td>{{ item.get_result_display }}</td><td>{% if item.confidence != None %}{{ item.confidence|floatformat:1 }}%{% else %}—{% endif %}</td><td><a class="table-link" href="{% url 'scan_result' item.id %}">Open ↗</a></td></tr>
-  {% empty %}<tr><td colspan="6" class="empty-state">No scans yet. Upload your first image to get started.</td></tr>{% endfor %}
-  </tbody></table></div>
+
+  <div class="table-heading">
+    <div>
+      <div class="eyebrow">RECENT ACTIVITY</div>
+      <h2>Your latest scans</h2>
+    </div>
+    <div class="table-actions">
+      <a class="btn btn-quiet btn-compact" href="{% url 'history' %}">History</a>
+      <a class="btn btn-primary btn-compact" href="{% url 'scan' %}">New scan <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="data-table-wrap" data-reveal>
+    <table class="data-table">
+      <caption class="sr-only">Your latest image scans</caption>
+      <thead>
+        <tr><th scope="col">IMAGE</th><th scope="col">DATE</th><th scope="col">STATUS</th><th scope="col">RESULT</th><th scope="col">CONFIDENCE</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
+      </thead>
+      <tbody>
+        {% for item in scans %}
+          <tr>
+            <td class="file-cell-td"><div class="file-cell"><img src="{{ item.image.url }}" alt=""><span>{{ item.original_name|default:"Image upload" }}</span></div></td>
+            <td data-label="DATE">{{ item.uploaded_at|date:"M j, Y" }}</td>
+            <td data-label="STATUS"><span class="status-pill {{ item.status }}">{{ item.get_status_display }}</span></td>
+            <td data-label="RESULT"><span class="result-pill result-{{ item.result }}">{{ item.get_result_display }}</span></td>
+            <td data-label="CONFIDENCE">{% if item.confidence != None %}{{ item.confidence|floatformat:1 }}%{% else %}—{% endif %}</td>
+            <td class="cell-action"><a class="table-link" href="{% url 'scan_result' item.id %}">Open <span aria-hidden="true">↗</span></a></td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="empty-state">
+              <div class="empty-state__inner">
+                <strong>No scans yet.</strong>
+                <span>Upload your first image to get started.</span>
+                <a class="btn btn-primary btn-compact" href="{% url 'scan' %}">Start a scan <span aria-hidden="true">↗</span></a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
   <p class="dashboard-footnote">AIMD's current classifier covers AI-generated vs. authentic-like images only; AI tampering is not yet classified.</p>
 </section>
 {% endblock %}
