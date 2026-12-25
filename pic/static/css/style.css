@@ -3595,6 +3595,11 @@ textarea.form-input {
 }
 
 @media (max-width: 360px) {
+    .hero-art {
+        transform: scale(0.72);
+        margin-inline: -18px;
+    }
+
     .about-facts,
     .trust-strip {
         grid-template-columns: 1fr;
