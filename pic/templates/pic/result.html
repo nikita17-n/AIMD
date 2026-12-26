@@ -1,64 +1,134 @@
 {% extends "pic/base.html" %}
 {% block title %}Scan result — AIMD{% endblock %}
+{% block meta_desc %}View the image analysis report: classification, confidence and class probabilities.{% endblock %}
 {% block content %}
-<section class="page-hero shell compact">
-  <div class="eyebrow">ANALYSIS REPORT · #{{ scan.id }}</div>
-  <h1>Your image <em>report.</em></h1>
-  <p>{{ scan.original_name|default:"Uploaded image" }} · {{ scan.uploaded_at|date:"M j, Y · H:i" }}</p>
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__bg" aria-hidden="true">
+    <span class="page-hero__nebula page-hero__nebula--a"></span>
+    <span class="page-hero__nebula page-hero__nebula--b"></span>
+    <span class="page-hero__ring"></span>
+  </div>
+  <div class="shell page-hero__inner">
+    <span class="eyebrow hero-rise" style="--d:.05s"><i></i> ANALYSIS REPORT · #{{ scan.id }}</span>
+    <h1 class="hero-rise" style="--d:.14s">Your image <em class="grad-text">report.</em></h1>
+    <p class="page-hero__lead hero-rise" style="--d:.24s">{{ scan.original_name|default:"Uploaded image" }} · {{ scan.uploaded_at|date:"M j, Y · H:i" }}</p>
+  </div>
 </section>
 
-<section class="shell report-layout">
-  <div class="report-image" data-reveal>
-    <img src="{{ scan.image.url }}" alt="Uploaded image for analysis">
-    <div class="image-caption">SOURCE IMAGE</div>
-  </div>
-
-  <div class="report-panel result-tone-{% if scan.status == 'completed' %}{{ scan.result }}{% else %}failed{% endif %}" data-reveal>
-    {% if scan.status == "completed" %}
-      <div class="result-head">
-        {% if scan.result == "ai" %}
-          <div class="result-kicker purple-text">MODEL SIGNAL · AI-GENERATED</div>
-        {% elif scan.result == "real" %}
-          <div class="result-kicker mint-text">MODEL SIGNAL · AUTHENTIC-LIKE</div>
-        {% else %}
-          <div class="result-kicker amber-text">MODEL SIGNAL · INCONCLUSIVE</div>
-        {% endif %}
-        <span class="result-badge">Analysis complete</span>
+<section class="section section--report">
+  <div class="shell report-layout">
+    <div class="report-image glass-card" data-reveal>
+      <div class="report-image__frame">
+        <img src="{{ scan.image.url }}" alt="Uploaded image for analysis">
+        <span class="report-image__scan" aria-hidden="true"></span>
+        <span class="report-image__vignette" aria-hidden="true"></span>
       </div>
-
-      {% if scan.result == "ai" %}<h2>Likely AI-generated</h2>
-      {% elif scan.result == "real" %}<h2>Likely authentic</h2>
-      {% else %}<h2>Not enough confidence</h2>{% endif %}
-
-      <p class="report-copy">This is a model estimate, not proof of how the image was created or edited.</p>
-
-      <div class="prob-row"><span>AI-generated likelihood</span><b>{{ scan.ai_probability|floatformat:1 }}%</b></div>
-      <div class="prob-track" role="progressbar" aria-label="AI-generated likelihood" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ scan.ai_probability|floatformat:0 }}"><span class="prob-ai" style="width:{{ scan.ai_probability }}%" aria-hidden="true"></span></div>
-
-      <div class="prob-row"><span>Authentic likelihood</span><b>{{ scan.real_probability|floatformat:1 }}%</b></div>
-      <div class="prob-track" role="progressbar" aria-label="Authentic likelihood" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ scan.real_probability|floatformat:0 }}"><span class="prob-real" style="width:{{ scan.real_probability }}%" aria-hidden="true"></span></div>
-
-      <div class="report-metrics">
-        <div class="metric"><span>Top-class confidence</span><b>{{ scan.confidence|floatformat:1 }}%</b></div>
-        {% if scan.processing_ms %}<div class="metric"><span>Processing time</span><b>{{ scan.processing_ms }} ms</b></div>{% endif %}
+      <div class="image-caption">
+        <span>SOURCE IMAGE</span>
+        <span>{{ scan.original_name|default:"Uploaded image" }}</span>
       </div>
-
-      <div class="notice small-notice">
-        <span aria-hidden="true">!</span>
-        <p><b>Tampering status: not assessed.</b> This model was trained only on AI-art and real-art classes. It cannot reliably detect AI edits, face swaps, inpainting or other manipulation.</p>
+      <div class="report-image__meta">
+        <span class="status-pill {{ scan.status }}">{{ scan.get_status_display }}</span>
+        {% if scan.processing_ms %}<span class="meta-chip">Processed in {{ scan.processing_ms }} ms</span>{% endif %}
+        <span class="meta-chip">Analyzed {{ scan.uploaded_at|date:"M j, Y" }}</span>
       </div>
-    {% else %}
-      <div class="result-head">
-        <div class="result-kicker amber-text">ANALYSIS FAILED</div>
-        <span class="result-badge is-failed">Analysis failed</span>
-      </div>
-      <h2>We couldn't process this image.</h2>
-      <p class="report-copy">{{ scan.error_message|default:"Check that TensorFlow is installed and the model file is in the models folder." }}</p>
-    {% endif %}
+    </div>
 
-    <div class="report-actions">
-      <a class="btn btn-primary" href="{% url 'scan' %}">Scan another image <span aria-hidden="true">↗</span></a>
-      <a class="btn btn-quiet" href="{% url 'history' %}">View history</a>
+    <div class="report-panel glass-card result-tone-{% if scan.status == 'completed' %}{{ scan.result }}{% else %}failed{% endif %}" data-reveal style="--i:1">
+      {% if scan.status == "completed" %}
+        <div class="result-head">
+          {% if scan.result == "ai" %}
+            <span class="result-kicker">MODEL SIGNAL · AI-GENERATED</span>
+          {% elif scan.result == "real" %}
+            <span class="result-kicker">MODEL SIGNAL · AUTHENTIC-LIKE</span>
+          {% else %}
+            <span class="result-kicker">MODEL SIGNAL · INCONCLUSIVE</span>
+          {% endif %}
+          <span class="result-badge"><i aria-hidden="true"></i> Analysis complete</span>
+        </div>
+
+        <div class="result-main">
+          <div class="result-verdict">
+            <span class="verdict-icon" aria-hidden="true">
+              {% if scan.result == "ai" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c.8 4.3 2.8 6.3 7.1 7.1-4.3.8-6.3 2.8-7.1 7.1-.8-4.3-2.8-6.3-7.1-7.1 4.3-.8 6.3-2.8 7.1-7.1Z"/><path d="M19 16.5c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6Z"/></svg>
+              {% elif scan.result == "real" %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6l-7-3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg>
+              {% else %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.3 1.1-1.3 2"/><path d="M12 16.6h.01"/></svg>
+              {% endif %}
+            </span>
+            <div>
+              {% if scan.result == "ai" %}<h2>Likely AI-generated</h2>
+              {% elif scan.result == "real" %}<h2>Likely authentic</h2>
+              {% else %}<h2>Not enough confidence</h2>{% endif %}
+              <p class="report-copy">This is a model estimate, not proof of how the image was created or edited.</p>
+            </div>
+          </div>
+
+          <div class="confidence-gauge" role="img" aria-label="Top-class confidence {{ scan.confidence|floatformat:1 }} percent">
+            <span class="confidence-gauge__ring" style="--pct: {{ scan.confidence|floatformat:2 }};" aria-hidden="true"></span>
+            <div class="confidence-gauge__inner" aria-hidden="true">
+              <strong>{{ scan.confidence|floatformat:1 }}<small>%</small></strong>
+              <span>Confidence</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prob-block">
+          <div class="prob-row">
+            <span><i class="legend-dot legend-dot--ai" aria-hidden="true"></i>AI-generated likelihood</span>
+            <b>{{ scan.ai_probability|floatformat:1 }}%</b>
+          </div>
+          <div class="prob-track" role="progressbar" aria-label="AI-generated likelihood" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ scan.ai_probability|floatformat:0 }}">
+            <span class="prob-fill prob-fill--ai" style="--bar: {{ scan.ai_probability }}%;" aria-hidden="true"></span>
+          </div>
+
+          <div class="prob-row">
+            <span><i class="legend-dot legend-dot--real" aria-hidden="true"></i>Authentic likelihood</span>
+            <b>{{ scan.real_probability|floatformat:1 }}%</b>
+          </div>
+          <div class="prob-track" role="progressbar" aria-label="Authentic likelihood" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ scan.real_probability|floatformat:0 }}">
+            <span class="prob-fill prob-fill--real" style="--bar: {{ scan.real_probability }}%;" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="report-metrics">
+          <div class="metric"><span>Top-class confidence</span><b>{{ scan.confidence|floatformat:1 }}%</b></div>
+          {% if scan.processing_ms %}<div class="metric"><span>Processing time</span><b>{{ scan.processing_ms }} ms</b></div>{% endif %}
+          <div class="metric"><span>Classification</span><b>{{ scan.get_result_display }}</b></div>
+        </div>
+
+        <div class="notice small-notice">
+          <span aria-hidden="true">!</span>
+          <p><b>Tampering status: not assessed.</b> This model was trained only on AI-art and real-art classes. It cannot reliably detect AI edits, face swaps, inpainting or other manipulation.</p>
+        </div>
+      {% else %}
+        <div class="result-head">
+          <span class="result-kicker">ANALYSIS FAILED</span>
+          <span class="result-badge is-failed"><i aria-hidden="true"></i> Analysis failed</span>
+        </div>
+        <div class="result-main">
+          <div class="result-verdict">
+            <span class="verdict-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/><path d="M10.3 4.3 2.8 17.4A1.6 1.6 0 0 0 4.2 20h15.6a1.6 1.6 0 0 0 1.4-2.6L13.7 4.3a1.9 1.9 0 0 0-3.4 0Z"/></svg>
+            </span>
+            <div>
+              <h2>We couldn't process this image.</h2>
+              <p class="report-copy">{{ scan.error_message|default:"Check that TensorFlow is installed and the model file is in the models folder." }}</p>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="report-actions">
+        <a class="btn btn-primary btn-magnetic" href="{% url 'scan' %}">
+          <span>Scan another image</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="{% url 'history' %}">View history</a>
+      </div>
     </div>
   </div>
 </section>

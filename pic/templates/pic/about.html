@@ -1,46 +1,142 @@
 {% extends "pic/base.html" %}
-{% block title %}How AIMD works{% endblock %}
+{% block title %}How AIMD works — About{% endblock %}
+{% block meta_desc %}Understand how AIMD's MobileNetV2 image classifier works, what it can tell you, and where its limits are.{% endblock %}
 {% block content %}
-<section class="page-hero shell">
-  <div class="eyebrow">ABOUT THE SYSTEM</div>
-  <h1>Understand the signal.<br><em>Understand the limits.</em></h1>
-  <p>AIMD is an image analysis project built around a MobileNetV2 transfer-learning classifier.</p>
+
+<section class="page-hero page-hero--about">
+  <div class="page-hero__bg" aria-hidden="true">
+    <span class="page-hero__nebula page-hero__nebula--a"></span>
+    <span class="page-hero__nebula page-hero__nebula--b"></span>
+    <span class="page-hero__ring"></span>
+    <span class="page-hero__dot page-hero__dot--one"></span>
+    <span class="page-hero__dot page-hero__dot--two"></span>
+  </div>
+  <div class="shell page-hero__inner">
+    <span class="eyebrow hero-rise" style="--d:.05s"><i></i> ABOUT THE SYSTEM</span>
+    <h1 class="hero-rise" style="--d:.14s">Understand the signal.<br><em class="grad-text">Understand the limits.</em></h1>
+    <p class="page-hero__lead hero-rise" style="--d:.24s">AIMD is an image analysis project built around a MobileNetV2 transfer-learning classifier — designed to be useful, honest and transparent about what it sees.</p>
+    <div class="page-hero__actions hero-rise" style="--d:.34s">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary btn-magnetic" href="{% url 'scan' %}">
+          <span>Explore Detection</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      {% else %}
+        <a class="btn btn-primary btn-magnetic" href="{% url 'register' %}">
+          <span>Explore Detection</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      {% endif %}
+      <a class="btn btn-ghost" href="{% url 'contact' %}">Contact Us</a>
+    </div>
+  </div>
 </section>
 
-<section class="shell about-facts" aria-label="Model at a glance">
-  <div data-reveal>
-    <span>MODEL FAMILY</span>
-    <strong>MobileNetV2</strong>
-    <small>Transfer-learning classifier</small>
-  </div>
-  <div data-reveal>
-    <span>INPUT</span>
-    <strong>224 × 224</strong>
-    <small>RGB, model-side preprocessing</small>
-  </div>
-  <div data-reveal>
-    <span>TRAINING CLASSES</span>
-    <strong>2 classes</strong>
-    <small>AiArtData · RealArt</small>
-  </div>
-  <div data-reveal>
-    <span>INCONCLUSIVE BELOW</span>
-    <strong>60%</strong>
-    <small>Top-class confidence threshold</small>
+<section class="section section--tight" id="how-it-works">
+  <div class="shell">
+    <header class="section-head section-head--split" data-reveal>
+      <div>
+        <span class="eyebrow"><i></i> HOW IT WORKS</span>
+        <h2>Upload. Analyze. <em class="grad-text">Discover.</em></h2>
+      </div>
+      <p>A short, transparent path from an image file to a probabilistic result.</p>
+    </header>
+    {% include "pic/_steps.html" %}
   </div>
 </section>
 
-<section class="section shell narrow-copy">
-  <h2>Current model pipeline</h2>
-  <ol class="steps">
-    <li data-reveal><b>Image validation</b><p>Only valid JPG, PNG and WEBP files up to 10 MB are accepted.</p></li>
-    <li data-reveal><b>Standardized input</b><p>The image is converted to RGB and resized to 224 × 224 pixels. The model contains its own MobileNetV2 preprocessing layer.</p></li>
-    <li data-reveal><b>Binary inference</b><p>The sigmoid output is interpreted using the supplied class order: AiArtData, then RealArt.</p></li>
-    <li data-reveal><b>Conservative result</b><p>Predictions below the confidence threshold are shown as inconclusive instead of forcing a label.</p></li>
-  </ol>
-  <div class="notice" data-reveal>
-    <span aria-hidden="true">!</span>
-    <p><b>Not a forensic guarantee.</b> Compression, resizing, unfamiliar generators, image edits and dataset bias can affect predictions. The current classifier is not trained to distinguish AI-tampered photos from untouched photos.</p>
+<section class="section section--facts" id="model">
+  <div class="shell">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><i></i> MODEL AT A GLANCE</span>
+      <h2>The classifier, <em class="grad-text">by the numbers.</em></h2>
+    </header>
+
+    <div class="facts-grid">
+      <div class="fact-card" data-reveal data-glow style="--i:0">
+        <span>MODEL FAMILY</span>
+        <strong>MobileNetV2</strong>
+        <small>Transfer-learning classifier</small>
+      </div>
+      <div class="fact-card" data-reveal data-glow style="--i:1">
+        <span>INPUT</span>
+        <strong>224 × 224</strong>
+        <small>RGB, model-side preprocessing</small>
+      </div>
+      <div class="fact-card" data-reveal data-glow style="--i:2">
+        <span>TRAINING CLASSES</span>
+        <strong>2 classes</strong>
+        <small>AiArtData · RealArt</small>
+      </div>
+      <div class="fact-card" data-reveal data-glow style="--i:3">
+        <span>INCONCLUSIVE BELOW</span>
+        <strong>60%</strong>
+        <small>Top-class confidence threshold</small>
+      </div>
+    </div>
   </div>
 </section>
+
+<section class="section section--pipeline">
+  <div class="shell about-pipeline">
+    <div class="about-pipeline__intro" data-reveal>
+      <span class="eyebrow"><i></i> CURRENT MODEL PIPELINE</span>
+      <h2>What happens to <em class="grad-text">your image.</em></h2>
+      <p>Every scan follows the same four-stage path. Nothing is hidden, and the model's output is presented exactly as produced.</p>
+
+      <div class="stack-row" aria-label="Technology stack">
+        <span class="stack-pill">Python</span>
+        <span class="stack-pill">Django</span>
+        <span class="stack-pill">TensorFlow</span>
+        <span class="stack-pill">Keras</span>
+        <span class="stack-pill">Deep Learning</span>
+      </div>
+    </div>
+
+    <ol class="pipeline-list">
+      <li data-reveal style="--i:0">
+        <span class="pipeline-list__no" aria-hidden="true">01</span>
+        <div>
+          <h3>Image validation</h3>
+          <p>Only valid JPG, PNG and WEBP files up to 10 MB are accepted. The file is checked before it ever reaches the model.</p>
+        </div>
+      </li>
+      <li data-reveal style="--i:1">
+        <span class="pipeline-list__no" aria-hidden="true">02</span>
+        <div>
+          <h3>Standardized input</h3>
+          <p>The image is converted to RGB and resized to 224 × 224 pixels. The model contains its own MobileNetV2 preprocessing layer, so preprocessing is never applied twice.</p>
+        </div>
+      </li>
+      <li data-reveal style="--i:2">
+        <span class="pipeline-list__no" aria-hidden="true">03</span>
+        <div>
+          <h3>Binary inference</h3>
+          <p>The sigmoid output is interpreted using the supplied class order: <b>AiArtData</b>, then <b>RealArt</b>. That yields one probability for each class.</p>
+        </div>
+      </li>
+      <li data-reveal style="--i:3">
+        <span class="pipeline-list__no" aria-hidden="true">04</span>
+        <div>
+          <h3>Conservative result</h3>
+          <p>If the highest class probability is below 60%, the prediction is shown as inconclusive instead of forcing a label.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--notice">
+  <div class="shell">
+    <div class="notice notice--wide" data-reveal>
+      <span class="notice__icon" aria-hidden="true">!</span>
+      <div>
+        <h3>Not a forensic guarantee.</h3>
+        <p>Compression, resizing, unfamiliar generators, image edits and dataset bias can all affect predictions. The current classifier is <b>not trained to distinguish AI-tampered photos from untouched photos</b>; a dedicated tampering dataset and model would be required for that capability. Treat every result as a probabilistic signal, not proof of provenance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "pic/_cta.html" %}
 {% endblock %}

@@ -1,0 +1,27 @@
+<section class="cta-section">
+  <div class="shell">
+    <div class="cta-panel" data-reveal>
+      <span class="cta-panel__orb cta-panel__orb--a" aria-hidden="true"></span>
+      <span class="cta-panel__orb cta-panel__orb--b" aria-hidden="true"></span>
+      <span class="cta-panel__ring" aria-hidden="true"></span>
+      <span class="eyebrow"><i></i> START ANALYZING</span>
+      <h2>Ready to see beyond <em class="grad-text">the pixels?</em></h2>
+      <p>Create an account to run image analysis and keep every report in your private workspace.</p>
+      <div class="cta-panel__actions">
+        {% if user.is_authenticated %}
+          <a class="btn btn-primary btn-lg btn-magnetic" href="{% url 'scan' %}">
+            <span>Start a new scan</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="{% url 'dashboard' %}">Open dashboard</a>
+        {% else %}
+          <a class="btn btn-primary btn-lg btn-magnetic" href="{% url 'register' %}">
+            <span>Create account</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="{% url 'login' %}">Sign in</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

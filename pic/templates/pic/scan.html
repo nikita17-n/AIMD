@@ -1,62 +1,122 @@
 {% extends "pic/base.html" %}
 {% block title %}New image scan — AIMD{% endblock %}
+{% block meta_desc %}Upload a JPG, PNG or WEBP image to analyze whether it resembles AI-generated or authentic art.{% endblock %}
 {% block content %}
-<section class="page-hero shell compact">
-  <div class="eyebrow">NEW ANALYSIS</div>
-  <h1>Inspect an <em>image.</em></h1>
-  <p>Upload a JPG, PNG or WEBP image. Maximum file size: 10 MB.</p>
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__bg" aria-hidden="true">
+    <span class="page-hero__nebula page-hero__nebula--a"></span>
+    <span class="page-hero__nebula page-hero__nebula--b"></span>
+    <span class="page-hero__ring"></span>
+  </div>
+  <div class="shell page-hero__inner">
+    <span class="eyebrow hero-rise" style="--d:.05s"><i></i> NEW ANALYSIS</span>
+    <h1 class="hero-rise" style="--d:.14s">Inspect an <em class="grad-text">image.</em></h1>
+    <p class="page-hero__lead hero-rise" style="--d:.24s">Upload a JPG, PNG or WEBP image. Maximum file size: 10 MB.</p>
+  </div>
 </section>
 
-<section class="shell scan-shell">
-  <form method="post" enctype="multipart/form-data" class="upload-card" id="scanForm" data-loading-form data-reveal>
-    {% csrf_token %}
-    <div class="upload-head">
-      <div>
-        <div class="eyebrow">UPLOAD SOURCE</div>
-        <h2>Choose an image to inspect</h2>
+<section class="section section--scan">
+  <div class="shell scan-shell">
+    <form method="post" enctype="multipart/form-data" class="upload-card glass-card" id="scanForm" data-loading-form data-reveal>
+      {% csrf_token %}
+      <div class="upload-head">
+        <div>
+          <span class="eyebrow eyebrow--sm"><i></i> UPLOAD SOURCE</span>
+          <h2>Choose an image to inspect</h2>
+        </div>
+        <span class="tag-chip">MAX 10 MB</span>
       </div>
-      <span class="upload-limit">MAX 10 MB</span>
-    </div>
 
-    <label class="dropzone" for="id_image" id="dropzone">
-      {{ form.image }}
-      <span class="upload-empty" id="uploadEmpty">
-        <span class="upload-symbol" aria-hidden="true">↑</span>
-        <strong>Drop your image here</strong>
-        <span class="upload-sub">or browse files from your device</span>
-        <span class="upload-browse" aria-hidden="true">Browse files</span>
-        <small class="upload-hint" id="fileName">JPG · PNG · WEBP / UP TO 10 MB</small>
-      </span>
-      <span class="upload-preview" id="uploadPreview" hidden>
-        <img id="uploadPreviewImg" alt="">
-        <span class="upload-preview__copy">
-          <span class="upload-preview__eyebrow">SELECTED IMAGE</span>
-          <strong id="uploadPreviewName"></strong>
-          <small id="uploadPreviewMeta"></small>
-          <span class="upload-change">Choose another image</span>
+      <label class="dropzone" for="id_image" id="dropzone">
+        {{ form.image }}
+        <span class="upload-empty" id="uploadEmpty">
+          <span class="upload-symbol" aria-hidden="true">
+            <span class="upload-symbol__ring"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5"/><path d="M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg>
+          </span>
+          <strong>Drop your image here</strong>
+          <span class="upload-sub">or browse files from your device</span>
+          <span class="upload-browse" aria-hidden="true">
+            Browse files
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <small class="upload-hint" id="fileName">JPG · PNG · WEBP / UP TO 10 MB</small>
         </span>
-      </span>
-    </label>
-    <div class="upload-error" id="uploadError" role="alert" hidden></div>
-    <span class="sr-only" id="uploadStatus" aria-live="polite"></span>
-    {% if form.image.errors %}<div class="field-error upload-field-error" role="alert">{{ form.image.errors|join:", " }}</div>{% endif %}
+        <span class="upload-preview" id="uploadPreview" hidden>
+          <span class="upload-preview__frame">
+            <img id="uploadPreviewImg" alt="">
+            <i class="upload-preview__scan" aria-hidden="true"></i>
+          </span>
+          <span class="upload-preview__copy">
+            <span class="upload-preview__eyebrow">SELECTED IMAGE</span>
+            <strong id="uploadPreviewName"></strong>
+            <small id="uploadPreviewMeta"></small>
+            <span class="upload-change">Choose another image</span>
+          </span>
+        </span>
+      </label>
+      <div class="upload-error" id="uploadError" role="alert" hidden></div>
+      <span class="sr-only" id="uploadStatus" aria-live="polite"></span>
+      {% if form.image.errors %}<div class="field-error upload-field-error" role="alert">{{ form.image.errors|join:", " }}</div>{% endif %}
 
-    <div class="scan-consent">
-      <span aria-hidden="true">ⓘ</span>
-      <p>Your image is stored in your account's scan history. Do not upload sensitive images unless you have the right to do so.</p>
-    </div>
-    <button class="btn btn-primary full-width" type="submit" id="scanSubmit" data-loading-label="Analyzing image…">Run image analysis <span aria-hidden="true">↗</span></button>
-  </form>
+      <div class="scan-consent">
+        <span class="scan-consent__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+        </span>
+        <p>Your image is stored in your account's scan history. Do not upload sensitive images unless you have the right to do so.</p>
+      </div>
 
-  <aside class="scan-aside" data-reveal>
-    <div class="eyebrow">WHAT YOU'LL GET</div>
-    <h3>A probability-led result.</h3>
-    <p>The model compares your image with the two categories it was trained on.</p>
-    <div class="mini-result">
-      <div><span class="mini-dot purple" aria-hidden="true"></span> AI-generated likelihood</div>
-      <div><span class="mini-dot mint" aria-hidden="true"></span> Authentic likelihood</div>
-    </div>
-    <p class="aside-note">AI manipulation detection is not yet supported by this binary model.</p>
-  </aside>
+      <button class="btn btn-primary btn-lg full-width" type="submit" id="scanSubmit" data-loading-label="Analyzing image…">
+        <span>Run image analysis</span>
+        <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </button>
+    </form>
+
+    <aside class="scan-aside" data-reveal style="--i:1">
+      <span class="eyebrow eyebrow--sm"><i></i> WHAT YOU'LL GET</span>
+      <h3>A probability-led result.</h3>
+      <p>The model compares your image with the two categories it was trained on.</p>
+
+      <ul class="aside-list">
+        <li>
+          <span class="aside-dot aside-dot--ai" aria-hidden="true"></span>
+          <div><b>AI-generated likelihood</b><small>How closely the image resembles the AI-art training examples.</small></div>
+        </li>
+        <li>
+          <span class="aside-dot aside-dot--real" aria-hidden="true"></span>
+          <div><b>Authentic likelihood</b><small>How closely the image resembles the real-art training examples.</small></div>
+        </li>
+        <li>
+          <span class="aside-dot aside-dot--violet" aria-hidden="true"></span>
+          <div><b>Top-class confidence</b><small>Below 60% the scan is reported as inconclusive.</small></div>
+        </li>
+      </ul>
+
+      <p class="aside-note"><span aria-hidden="true">!</span> AI manipulation detection is not yet supported by this binary model.</p>
+    </aside>
+  </div>
 </section>
+
+<!-- Front-end only: shown while the real prediction request is running. -->
+<div class="scan-overlay" id="scanOverlay" hidden>
+  <div class="scan-overlay__panel">
+    <div class="scan-overlay__viewport">
+      <img id="scanOverlayImg" alt="">
+      <span class="scan-overlay__grid" aria-hidden="true"></span>
+      <span class="scan-overlay__line" aria-hidden="true"></span>
+      <span class="scan-overlay__corner scan-overlay__corner--tl" aria-hidden="true"></span>
+      <span class="scan-overlay__corner scan-overlay__corner--tr" aria-hidden="true"></span>
+      <span class="scan-overlay__corner scan-overlay__corner--bl" aria-hidden="true"></span>
+      <span class="scan-overlay__corner scan-overlay__corner--br" aria-hidden="true"></span>
+    </div>
+    <div class="scan-overlay__status" role="status" aria-live="polite">
+      <span class="scan-overlay__spinner" aria-hidden="true"></span>
+      <div>
+        <b>Analyzing image</b>
+        <small>Running model inference…</small>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
