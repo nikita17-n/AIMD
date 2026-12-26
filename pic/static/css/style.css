@@ -469,6 +469,28 @@ textarea:focus-visible,
   --tilt-lift: -4px;
 }
 
+/* Pointer spotlight injected by cosmic.js for [data-glow] cards. */
+[data-glow] {
+  isolation: isolate;
+}
+
+.glow-spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(216, 185, 255, 0.16), rgba(151, 71, 255, 0.1) 34%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-glow]:hover > .glow-spot {
+    opacity: 1;
+  }
+}
+
 .hero-rise {
   animation: heroRise 1s var(--ease-out) both;
   animation-delay: var(--d, 0s);
@@ -3664,6 +3686,10 @@ textarea.form-input {
 }
 
 /* Scan overlay (moved to <body> by cosmic.js) */
+html.is-scanning {
+  overflow: hidden;
+}
+
 .scan-overlay {
   position: fixed;
   inset: 0;
@@ -5903,7 +5929,6 @@ textarea.form-input {
     height: 30px;
   }
 
-  .holo-chip bad,
   .holo-chip b {
     font-size: 11.5px;
   }

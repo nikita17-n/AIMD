@@ -54,7 +54,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 800 && isOpen()) setOpen(false);
+      if (window.innerWidth > 920 && isOpen()) setOpen(false);
     });
 
     setOpen(false);
