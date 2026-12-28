@@ -21,13 +21,13 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="theme-color" content="#090a12">
-  <meta name="description" content="{% block meta_desc %}AIMD — AI Media Detection for image authenticity analysis.{% endblock %}">
+  <meta name="theme-color" content="#090610">
+  <meta name="description" content="{% block meta_desc %}AIMD — AI Media Detection. Discover whether your images are AI-generated or authentic with intelligent image analysis.{% endblock %}">
   <title>{% block title %}AIMD — AI Media Detection{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <link rel="stylesheet" href="{% static 'css/curtain.css' %}">
   {% block extra_css %}{% endblock %}
@@ -35,37 +35,44 @@
 <body class="page-{{ request.resolver_match.url_name|default:'app' }}{% if user.is_authenticated %} is-authenticated{% endif %}">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Ambient background lighting -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <span class="ambient-orb ambient-orb--one"></span>
-    <span class="ambient-orb ambient-orb--two"></span>
+  <!-- Cosmic backdrop (fixed, non-interactive) -->
+  <div class="cosmos" aria-hidden="true">
+    <div class="cosmos__gradient"></div>
+    <canvas class="cosmos__stars" id="starfield"></canvas>
+    <span class="cosmos__blob cosmos__blob--violet"></span>
+    <span class="cosmos__blob cosmos__blob--pink"></span>
+    <span class="cosmos__blob cosmos__blob--deep"></span>
   </div>
 
-  <!-- Page transition curtain -->
+  <!-- Cursor light layers (scripts: cursor-glow.js, liquid-cursor.js) -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true">
+    <span class="glow-layer glow-core"></span>
+    <span class="glow-layer glow-purple"></span>
+    <span class="glow-layer glow-pink"></span>
+    <span class="glow-layer glow-soft"></span>
+  </div>
+  <div id="liquid-cursor" aria-hidden="true">
+    <div class="liquid-shell"></div>
+    <div class="liquid-core"></div>
+  </div>
+  <div id="cursor-particles" aria-hidden="true"></div>
+
+  <!-- Page transition curtain (script: page-transition.js) -->
   <div id="pixel-curtain" class="pixel-curtain" aria-hidden="true">
     <div class="pixel-curtain__grid"></div>
   </div>
 
-  <!-- AIMD Liquid Cursor -->
-  <div id="liquid-cursor">
-    <div class="liquid-shell"></div>
-    <div class="liquid-core"></div>
-  </div>
-  <div id="cursor-particles"></div>
-  <div class="cursor-glow" id="cursor-glow">
-    <span class="glow-layer glow-core"></span>
-    <span class="glow-layer glow-purple"></span>
-    <span class="glow-layer glow-blue"></span>
-    <span class="glow-layer glow-soft"></span>
-  </div>
-
   {% with current=request.resolver_match.url_name %}
   <header class="site-header" id="siteHeader">
-    <div class="nav-wrap">
+    <div class="nav-bar">
       <a class="brand" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if user.is_authenticated %}AIMD — open your dashboard{% else %}AIMD — home{% endif %}">
-        <span class="brand-symbol" aria-hidden="true">A</span>
-        <span class="brand-word">AIMD</span>
-        <small>AI MEDIA DETECTION</small>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 1.6l2.4 8 8 2.4-8 2.4-2.4 8-2.4-8-8-2.4 8-2.4 2.4-8Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-type">
+          <b>AIMD</b>
+          <small>AI Media Detection</small>
+        </span>
       </a>
 
       <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false">
@@ -76,14 +83,22 @@
         <a class="nav-link{% if current == 'home' %} is-active{% endif %}" href="{% url 'home' %}"{% if current == 'home' %} aria-current="page"{% endif %}>Overview</a>
         <a class="nav-link{% if current == 'about' %} is-active{% endif %}" href="{% url 'about' %}"{% if current == 'about' %} aria-current="page"{% endif %}>How it works</a>
         {% if user.is_authenticated %}
-          <a class="nav-link{% if current == 'scan' or current == 'scan_result' %} is-active{% endif %}" href="{% url 'scan' %}"{% if current == 'scan' %} aria-current="page"{% endif %}>New scan</a>
           <a class="nav-link{% if current == 'history' %} is-active{% endif %}" href="{% url 'history' %}"{% if current == 'history' %} aria-current="page"{% endif %}>History</a>
           <a class="nav-link{% if current == 'dashboard' %} is-active{% endif %}" href="{% url 'dashboard' %}"{% if current == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
-          <form method="post" action="{% url 'logout' %}" class="nav-logout">{% csrf_token %}<button class="nav-login nav-signout" type="submit">Sign out</button></form>
+          <a class="nav-cta{% if current == 'scan' or current == 'scan_result' %} is-active{% endif %}" href="{% url 'scan' %}"{% if current == 'scan' %} aria-current="page"{% endif %}>
+            <span>New scan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <form method="post" action="{% url 'logout' %}" class="nav-logout">{% csrf_token %}<button class="nav-signout" type="submit">Sign out</button></form>
         {% else %}
-          <a class="nav-link{% if current == 'contact' %} is-active{% endif %}" href="{% url 'contact' %}"{% if current == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+          <a class="nav-contact{% if current == 'contact' %} is-active{% endif %}" href="{% url 'contact' %}"{% if current == 'contact' %} aria-current="page"{% endif %}>
+            <span class="nav-contact__dot" aria-hidden="true"></span>Contact Us
+          </a>
           <a class="nav-login{% if current == 'login' %} is-active{% endif %}" href="{% url 'login' %}"{% if current == 'login' %} aria-current="page"{% endif %}>Sign in</a>
-          <a class="nav-cta{% if current == 'register' %} is-active{% endif %}" href="{% url 'register' %}"{% if current == 'register' %} aria-current="page"{% endif %}>Create account <span aria-hidden="true">↗</span></a>
+          <a class="nav-cta{% if current == 'register' %} is-active{% endif %}" href="{% url 'register' %}"{% if current == 'register' %} aria-current="page"{% endif %}>
+            <span>Create account</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         {% endif %}
       </nav>
     </div>
@@ -107,10 +122,16 @@
     <div class="footer-main shell">
       <div class="footer-brand-col">
         <a class="brand footer-brand" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if user.is_authenticated %}AIMD — open your dashboard{% else %}AIMD — home{% endif %}">
-          <span class="brand-symbol" aria-hidden="true">A</span>
-          <span class="brand-word">AIMD</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 1.6l2.4 8 8 2.4-8 2.4-2.4 8-2.4-8-8-2.4 8-2.4 2.4-8Z" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-type">
+            <b>AIMD</b>
+            <small>AI Media Detection</small>
+          </span>
         </a>
         <p>Image authenticity analysis, with transparency about what the model can and cannot tell you.</p>
+        <span class="footer-chip"><i aria-hidden="true"></i> Binary classifier · Probabilistic results</span>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
@@ -134,13 +155,14 @@
       </nav>
     </div>
     <div class="footer-bottom shell">
-      <span>© {% now "Y" %} AIMD</span>
-      <span class="footer-note">Binary image classifier · Probabilistic results</span>
+      <span>© {% now "Y" %} AIMD. All rights reserved.</span>
+      <span class="footer-note">Binary image classifier · Probabilistic results · Not forensic proof</span>
     </div>
   </footer>
   {% endwith %}
 
   <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/cosmic.js' %}"></script>
   {% block extra_js %}{% endblock %}
   <script src="{% static 'js/vendor/motion.js' %}" defer></script>
   <script src="{% static 'js/page-transition.js' %}" defer></script>

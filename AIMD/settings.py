@@ -13,6 +13,8 @@ ALLOWED_HOSTS = [
 
 CSRF_TRUSTED_ORIGINS = [
     "https://ai-md-gamma.vercel.app",
+    "http://127.0.0.1:8000/"
+    
 ]
 
 INSTALLED_APPS = [

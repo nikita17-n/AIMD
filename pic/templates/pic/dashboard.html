@@ -1,61 +1,157 @@
 {% extends "pic/base.html" %}
 {% block title %}Dashboard — AIMD{% endblock %}
+{% block meta_desc %}Your AIMD workspace: scan totals, detection mix and recent image analysis activity.{% endblock %}
 {% block content %}
-<section class="page-hero shell compact">
-  <div class="eyebrow">YOUR WORKSPACE</div>
-  <h1>Good to see you, <em>{{ user.first_name|default:user.email|default:user.username }}.</em></h1>
-  <p>Your image analysis activity, all in one place.</p>
+
+<section class="page-hero page-hero--compact page-hero--dashboard">
+  <div class="page-hero__bg" aria-hidden="true">
+    <span class="page-hero__nebula page-hero__nebula--a"></span>
+    <span class="page-hero__nebula page-hero__nebula--b"></span>
+    <span class="page-hero__ring"></span>
+  </div>
+  <div class="shell page-hero__inner">
+    <span class="eyebrow hero-rise" style="--d:.05s"><i></i> YOUR WORKSPACE</span>
+    <h1 class="hero-rise" style="--d:.14s">Good to see you, <em class="grad-text">{{ user.first_name|default:user.email|default:user.username }}.</em></h1>
+    <p class="page-hero__lead hero-rise" style="--d:.24s">Your image analysis activity, all in one place.</p>
+  </div>
 </section>
 
-<section class="shell dashboard-shell">
-  <div class="stats-grid">
-    <div class="stat-card" data-reveal><span>TOTAL SCANS</span><strong>{{ total_scans }}</strong><small>Images analyzed</small></div>
-    <div class="stat-card" data-reveal><span>AI-GENERATED</span><strong>{{ ai_images }}</strong><small>Classified as AI-like</small></div>
-    <div class="stat-card" data-reveal><span>AUTHENTIC-LIKE</span><strong>{{ real_images }}</strong><small>Classified as real-like</small></div>
-    <div class="stat-card" data-reveal><span>INCONCLUSIVE</span><strong>{{ inconclusive }}</strong><small>Below confidence threshold</small></div>
-  </div>
+<section class="section section--dashboard">
+  <div class="shell dashboard-shell">
+    <div class="stats-grid">
+      <div class="stat-card stat-card--violet" data-reveal style="--i:0">
+        <div class="stat-card__top">
+          <span class="stat-card__label">TOTAL SCANS</span>
+          <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7.5 15 3.8-4 3 2L18.5 8"/></svg>
+          </span>
+        </div>
+        <strong data-count="{{ total_scans }}">{{ total_scans }}</strong>
+        <small>Images analyzed</small>
+      </div>
 
-  <div class="table-heading">
-    <div>
-      <div class="eyebrow">RECENT ACTIVITY</div>
-      <h2>Your latest scans</h2>
-    </div>
-    <div class="table-actions">
-      <a class="btn btn-quiet btn-compact" href="{% url 'history' %}">History</a>
-      <a class="btn btn-primary btn-compact" href="{% url 'scan' %}">New scan <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
+      <div class="stat-card stat-card--ai" data-reveal style="--i:1">
+        <div class="stat-card__top">
+          <span class="stat-card__label">AI-GENERATED</span>
+          <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c.8 4.3 2.8 6.3 7.1 7.1-4.3.8-6.3 2.8-7.1 7.1-.8-4.3-2.8-6.3-7.1-7.1 4.3-.8 6.3-2.8 7.1-7.1Z"/><path d="M19 16.5c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6Z"/></svg>
+          </span>
+        </div>
+        <strong data-count="{{ ai_images }}">{{ ai_images }}</strong>
+        <small>Classified as AI-like</small>
+      </div>
 
-  <div class="data-table-wrap" data-reveal>
-    <table class="data-table">
-      <caption class="sr-only">Your latest image scans</caption>
-      <thead>
-        <tr><th scope="col">IMAGE</th><th scope="col">DATE</th><th scope="col">STATUS</th><th scope="col">RESULT</th><th scope="col">CONFIDENCE</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
-      </thead>
-      <tbody>
-        {% for item in scans %}
+      <div class="stat-card stat-card--real" data-reveal style="--i:2">
+        <div class="stat-card__top">
+          <span class="stat-card__label">AUTHENTIC-LIKE</span>
+          <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6l-7-3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg>
+          </span>
+        </div>
+        <strong data-count="{{ real_images }}">{{ real_images }}</strong>
+        <small>Classified as real-like</small>
+      </div>
+
+      <div class="stat-card stat-card--unknown" data-reveal style="--i:3">
+        <div class="stat-card__top">
+          <span class="stat-card__label">INCONCLUSIVE</span>
+          <span class="stat-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.3 1.1-1.3 2"/><path d="M12 16.6h.01"/></svg>
+          </span>
+        </div>
+        <strong data-count="{{ inconclusive }}">{{ inconclusive }}</strong>
+        <small>Below confidence threshold</small>
+      </div>
+    </div>
+
+    {% if total_scans %}
+      <div class="mix-card glass-card" data-reveal>
+        <div class="mix-card__head">
+          <span class="eyebrow eyebrow--sm"><i></i> DETECTION MIX</span>
+          <span>{{ total_scans }} scan{{ total_scans|pluralize }} in total</span>
+        </div>
+        <div class="mix-bar" role="img" aria-label="Distribution of your scan results: {{ ai_images }} AI-generated-like, {{ real_images }} authentic-like, {{ inconclusive }} inconclusive">
+          {% if ai_images %}<span class="mix-seg mix-seg--ai" style="flex: {{ ai_images }} 1 0"></span>{% endif %}
+          {% if real_images %}<span class="mix-seg mix-seg--real" style="flex: {{ real_images }} 1 0"></span>{% endif %}
+          {% if inconclusive %}<span class="mix-seg mix-seg--unknown" style="flex: {{ inconclusive }} 1 0"></span>{% endif %}
+        </div>
+        <ul class="mix-legend">
+          <li><i class="legend-dot legend-dot--ai" aria-hidden="true"></i>AI-generated-like <b>{{ ai_images }}</b></li>
+          <li><i class="legend-dot legend-dot--real" aria-hidden="true"></i>Authentic-like <b>{{ real_images }}</b></li>
+          <li><i class="legend-dot legend-dot--unknown" aria-hidden="true"></i>Inconclusive <b>{{ inconclusive }}</b></li>
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="table-heading" data-reveal>
+      <div>
+        <span class="eyebrow"><i></i> RECENT ACTIVITY</span>
+        <h2>Your latest scans</h2>
+      </div>
+      <div class="table-actions">
+        <a class="btn btn-ghost btn-sm" href="{% url 'history' %}">History</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'scan' %}">
+          <span>New scan</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="data-table-wrap glass-card" data-reveal>
+      <table class="data-table">
+        <caption class="sr-only">Your latest image scans</caption>
+        <thead>
           <tr>
-            <td class="file-cell-td"><div class="file-cell"><img src="{{ item.image.url }}" alt=""><span>{{ item.original_name|default:"Image upload" }}</span></div></td>
-            <td data-label="DATE">{{ item.uploaded_at|date:"M j, Y" }}</td>
-            <td data-label="STATUS"><span class="status-pill {{ item.status }}">{{ item.get_status_display }}</span></td>
-            <td data-label="RESULT"><span class="result-pill result-{{ item.result }}">{{ item.get_result_display }}</span></td>
-            <td data-label="CONFIDENCE">{% if item.confidence != None %}{{ item.confidence|floatformat:1 }}%{% else %}—{% endif %}</td>
-            <td class="cell-action"><a class="table-link" href="{% url 'scan_result' item.id %}">Open <span aria-hidden="true">↗</span></a></td>
+            <th scope="col">IMAGE</th>
+            <th scope="col">DATE</th>
+            <th scope="col">STATUS</th>
+            <th scope="col">RESULT</th>
+            <th scope="col">CONFIDENCE</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
           </tr>
-        {% empty %}
-          <tr>
-            <td colspan="6" class="empty-state">
-              <div class="empty-state__inner">
-                <strong>No scans yet.</strong>
-                <span>Upload your first image to get started.</span>
-                <a class="btn btn-primary btn-compact" href="{% url 'scan' %}">Start a scan <span aria-hidden="true">↗</span></a>
-              </div>
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {% for item in scans %}
+            <tr>
+              <td class="file-cell-td">
+                <div class="file-cell">
+                  <span class="file-thumb"><img src="{{ item.image.url }}" alt=""></span>
+                  <span class="file-name">{{ item.original_name|default:"Image upload" }}</span>
+                </div>
+              </td>
+              <td data-label="DATE">{{ item.uploaded_at|date:"M j, Y" }}</td>
+              <td data-label="STATUS"><span class="status-pill {{ item.status }}">{{ item.get_status_display }}</span></td>
+              <td data-label="RESULT"><span class="result-pill result-{{ item.result }}">{{ item.get_result_display }}</span></td>
+              <td data-label="CONFIDENCE">
+                {% if item.confidence != None %}
+                  <span class="confidence-cell">
+                    <span class="confidence-cell__track" aria-hidden="true"><i style="--bar: {{ item.confidence }}%"></i></span>
+                    <b>{{ item.confidence|floatformat:1 }}%</b>
+                  </span>
+                {% else %}—{% endif %}
+              </td>
+              <td class="cell-action"><a class="table-link" href="{% url 'scan_result' item.id %}">Open <span aria-hidden="true">↗</span></a></td>
+            </tr>
+          {% empty %}
+            <tr class="empty-row">
+              <td colspan="6" class="empty-state">
+                <div class="empty-state__inner">
+                  <span class="empty-state__orb" aria-hidden="true"></span>
+                  <strong>No scans yet.</strong>
+                  <span>Upload your first image to get started.</span>
+                  <a class="btn btn-primary btn-sm" href="{% url 'scan' %}">
+                    <span>Start a scan</span>
+                    <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="dashboard-footnote">AIMD's current classifier covers AI-generated vs. authentic-like images only; AI tampering is not yet classified.</p>
   </div>
-  <p class="dashboard-footnote">AIMD's current classifier covers AI-generated vs. authentic-like images only; AI tampering is not yet classified.</p>
 </section>
 {% endblock %}

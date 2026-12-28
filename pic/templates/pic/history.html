@@ -1,52 +1,93 @@
 {% extends "pic/base.html" %}
 {% block title %}Scan history — AIMD{% endblock %}
+{% block meta_desc %}Every image you've analyzed from your AIMD account, presented as a digital investigation timeline.{% endblock %}
 {% block content %}
-<section class="page-hero shell compact">
-  <div class="eyebrow">YOUR ARCHIVE</div>
-  <h1>Scan <em>history.</em></h1>
-  <p>Every image you've analyzed from this account.</p>
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__bg" aria-hidden="true">
+    <span class="page-hero__nebula page-hero__nebula--a"></span>
+    <span class="page-hero__nebula page-hero__nebula--b"></span>
+    <span class="page-hero__ring"></span>
+  </div>
+  <div class="shell page-hero__inner">
+    <span class="eyebrow hero-rise" style="--d:.05s"><i></i> YOUR ARCHIVE</span>
+    <h1 class="hero-rise" style="--d:.14s">Scan <em class="grad-text">history.</em></h1>
+    <p class="page-hero__lead hero-rise" style="--d:.24s">Every image you've analyzed from this account.</p>
+  </div>
 </section>
 
-<section class="shell dashboard-shell">
-  <div class="table-heading">
-    <div>
-      <div class="eyebrow">ALL SCANS</div>
-      <h2>{{ scans|length }} scan{{ scans|length|pluralize }}</h2>
+<section class="section section--dashboard">
+  <div class="shell dashboard-shell history-shell">
+    <div class="table-heading" data-reveal>
+      <div>
+        <span class="eyebrow"><i></i> ALL SCANS</span>
+        <h2>{{ scans|length }} scan{{ scans|length|pluralize }}</h2>
+      </div>
+      <div class="table-actions">
+        <a class="btn btn-primary btn-sm" href="{% url 'scan' %}">
+          <span>New scan</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
     </div>
-    <div class="table-actions">
-      <a class="btn btn-primary btn-compact" href="{% url 'scan' %}">New scan <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
 
-  <div class="data-table-wrap" data-reveal>
-    <table class="data-table">
-      <caption class="sr-only">Your complete image scan history</caption>
-      <thead>
-        <tr><th scope="col">IMAGE</th><th scope="col">DATE</th><th scope="col">STATUS</th><th scope="col">RESULT</th><th scope="col">CONFIDENCE</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
-      </thead>
-      <tbody>
+    {% if scans %}
+      <ol class="timeline">
         {% for item in scans %}
-          <tr>
-            <td class="file-cell-td"><div class="file-cell"><img src="{{ item.image.url }}" alt=""><span>{{ item.original_name|default:"Image upload" }}</span></div></td>
-            <td data-label="DATE">{{ item.uploaded_at|date:"M j, Y · H:i" }}</td>
-            <td data-label="STATUS"><span class="status-pill {{ item.status }}">{{ item.get_status_display }}</span></td>
-            <td data-label="RESULT"><span class="result-pill result-{{ item.result }}">{{ item.get_result_display }}</span></td>
-            <td data-label="CONFIDENCE">{% if item.confidence != None %}{{ item.confidence|floatformat:1 }}%{% else %}—{% endif %}</td>
-            <td class="cell-action"><a class="table-link" href="{% url 'scan_result' item.id %}">Open <span aria-hidden="true">↗</span></a></td>
-          </tr>
-        {% empty %}
-          <tr>
-            <td colspan="6" class="empty-state">
-              <div class="empty-state__inner">
-                <strong>Your scan history is empty.</strong>
-                <span>Analyze your first image to start building your archive.</span>
-                <a class="btn btn-primary btn-compact" href="{% url 'scan' %}">Scan an image <span aria-hidden="true">↗</span></a>
+          <li class="timeline-item" data-reveal style="--i: {% cycle 0 1 2 3 4 5 %}">
+            <span class="timeline-marker timeline-marker--{% if item.status == 'completed' %}{{ item.result }}{% else %}{{ item.status }}{% endif %}" aria-hidden="true"></span>
+            <article class="history-card glass-card result-tone-{% if item.status == 'completed' %}{{ item.result }}{% else %}failed{% endif %}">
+              <a class="history-card__thumb" href="{% url 'scan_result' item.id %}" aria-label="Open scan report for {{ item.original_name|default:'image upload' }}">
+                <img src="{{ item.image.url }}" alt="" loading="lazy">
+              </a>
+              <div class="history-card__body">
+                <div class="history-card__top">
+                  <div>
+                    <h3>{{ item.original_name|default:"Image upload" }}</h3>
+                    <p class="history-card__date">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      <span>{{ item.uploaded_at|date:"M j, Y · H:i" }}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Scan #{{ item.id }}</span>
+                    </p>
+                  </div>
+                  <span class="result-pill result-{{ item.result }}">{{ item.get_result_display }}</span>
+                </div>
+
+                <div class="history-card__bottom">
+                  <div class="history-card__tags">
+                    <span class="status-pill {{ item.status }}">{{ item.get_status_display }}</span>
+                  </div>
+
+                  {% if item.confidence != None %}
+                    <div class="conf-meter">
+                      <span class="conf-meter__head"><small>CONFIDENCE</small><b>{{ item.confidence|floatformat:1 }}%</b></span>
+                      <span class="conf-meter__track" aria-hidden="true"><i style="--bar: {{ item.confidence }}%"></i></span>
+                    </div>
+                  {% else %}
+                    <span class="conf-none">Confidence —</span>
+                  {% endif %}
+
+                  <a class="history-card__link" href="{% url 'scan_result' item.id %}">
+                    Open report <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
-            </td>
-          </tr>
+            </article>
+          </li>
         {% endfor %}
-      </tbody>
-    </table>
+      </ol>
+    {% else %}
+      <div class="empty-state empty-state--panel glass-card" data-reveal>
+        <span class="empty-state__orb" aria-hidden="true"></span>
+        <strong>Your scan history is empty.</strong>
+        <span>Analyze your first image to start building your archive.</span>
+        <a class="btn btn-primary" href="{% url 'scan' %}">
+          <span>Scan an image</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    {% endif %}
   </div>
 </section>
 {% endblock %}
