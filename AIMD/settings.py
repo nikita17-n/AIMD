@@ -6,13 +6,14 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-change-this-secret-key")
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "127.0.0.1",
+    "aimd-beta.vercel.app",
+    ".vercel.app",
     "localhost",
-    "ai-md-gamma.vercel.app",
+    "127.0.0.1",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://ai-md-gamma.vercel.app",
+    "https://aimd-beta.vercel.app",
     "http://127.0.0.1:8000/"
     
 ]
