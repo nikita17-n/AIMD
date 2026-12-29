@@ -9,3 +9,5 @@ fastapi
 python-multipart
 gunicorn
 whitenoise
+psycopg[binary]>=3.1
+dj-database-url>=2.1
