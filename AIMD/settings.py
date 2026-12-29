@@ -12,7 +12,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://ai-md-beta.vercel.app",
+    "https://aimd-beta.vercel.app",
     "http://127.0.0.1:8000/"
     
 ]
