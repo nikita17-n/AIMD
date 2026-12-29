@@ -8,7 +8,7 @@ DEBUG = False
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
-    "ai-md-gamma.vercel.app",
+    "aimd-beta.vercel.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
