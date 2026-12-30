@@ -59,15 +59,15 @@ WSGI_APPLICATION = "AIMD.wsgi.application"
 ASGI_APPLICATION = "AIMD.asgi.application"
 # Database Configuration
 
-DATABASE_URL = (
-    os.getenv("DATABASE_URL")
+DATABASE_URLS = (
+    os.getenv("DATABASE_URLS")
     or os.getenv("AIMD_TEMP_DB_DATABASE_URL")
 )
 
-if DATABASE_URL:
+if DATABASE_URLS:
     DATABASES = {
         "default": dj_database_url.parse(
-            DATABASE_URL,
+            DATABASE_URLS,
             conn_max_age=0,
             ssl_require=True,
         )
