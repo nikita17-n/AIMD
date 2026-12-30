@@ -4,7 +4,13 @@ import dj_database_url
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-change-this-secret-key")
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+
+if not SECRET_KEY:
+    if os.getenv("VERCEL"):
+        raise RuntimeError("DJANGO_SECRET_KEY is missing")
+    SECRET_KEY = "local-development-only-secret-key"
+    
 DEBUG = False
 
 ALLOWED_HOSTS = [
@@ -16,9 +22,10 @@ ALLOWED_HOSTS = [
 
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://ai-md-gamma.vercel.app/",
-    "http://127.0.0.1:8000/"
-    
+    "https://ai-md-gamma.vercel.app",
+    "https://*.vercel.app",
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
 ]
 
 INSTALLED_APPS = [
@@ -50,14 +57,19 @@ TEMPLATES = [{
 }]
 WSGI_APPLICATION = "AIMD.wsgi.application"
 ASGI_APPLICATION = "AIMD.asgi.application"
-DATABASE_URL = os.getenv("AIMD_TEMP_DB_DATABASE_URL")
+# Database Configuration
+
+DATABASE_URL = (
+    os.getenv("DATABASE_URL")
+    or os.getenv("AIMD_TEMP_DB_DATABASE_URL")
+)
 
 if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
-            conn_max_age=600,
-            ssl_require=True
+            conn_max_age=0,
+            ssl_require=True,
         )
     }
 else:
