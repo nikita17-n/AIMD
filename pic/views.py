@@ -11,6 +11,9 @@ from django.contrib.auth import authenticate, login as auth_login, logout as aut
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.shortcuts import render, redirect
+import os
+import tempfile
+from pathlib import Path
 
 from .forms import ImageScanForm, ContactMessageForm
 from .models import ImageScan
@@ -96,31 +99,69 @@ def dashboard(request):
 def scan(request):
     if request.method == "POST":
         form = ImageScanForm(request.POST, request.FILES)
+
         if form.is_valid():
             scan_record = form.save(commit=False)
             scan_record.owner = request.user
             scan_record.original_name = request.FILES["image"].name[:255]
             scan_record.save()
+
             started = time.perf_counter()
+            temp_path = None
+
             try:
-                prediction = detect_image(scan_record.image.path)
+                # Download the stored image into temporary Vercel storage
+                suffix = Path(scan_record.image.name).suffix or ".jpg"
+
+                with scan_record.image.open("rb") as stored_image:
+                    with tempfile.NamedTemporaryFile(
+                        suffix=suffix,
+                        dir="/tmp",
+                        delete=False
+                    ) as temp_file:
+                        for chunk in stored_image.chunks():
+                            temp_file.write(chunk)
+
+                        temp_path = temp_file.name
+
+                # Run your existing AI detector
+                prediction = detect_image(temp_path)
+
                 scan_record.status = prediction["status"]
                 scan_record.result = prediction["result"]
                 scan_record.confidence = prediction["confidence"]
                 scan_record.ai_probability = prediction["ai_probability"]
                 scan_record.real_probability = prediction["real_probability"]
-                scan_record.processing_ms = int((time.perf_counter() - started) * 1000)
+                scan_record.processing_ms = int(
+                    (time.perf_counter() - started) * 1000
+                )
+
             except Exception:
                 scan_record.status = "failed"
-                scan_record.error_message = "The model could not process this image. Check the model installation and server logs."
-                # Keep the detailed exception in server logs, not in the page.
+                scan_record.error_message = (
+                    "The model could not process this image. "
+                    "Check the model installation and server logs."
+                )
+
                 import logging
-                logging.getLogger(__name__).exception("AIMD inference failed for scan %s", scan_record.pk)
+                logging.getLogger(__name__).exception(
+                    "AIMD inference failed for scan %s",
+                    scan_record.pk
+                )
+
                 messages.error(request, scan_record.error_message)
+
+            finally:
+                if temp_path and os.path.exists(temp_path):
+                    os.remove(temp_path)
+
             scan_record.save()
+
             return redirect("scan_result", scan_id=scan_record.pk)
+
     else:
         form = ImageScanForm()
+
     return render(request, "pic/scan.html", {"form": form})
 
 @login_required
